@@ -6,8 +6,9 @@ I’m Kofi. I start with a real workflow, build the smallest version that helps,
 
 ### Selected public work
 
-**[m.o →](https://yourmo.io/)**  
-*Make it out the group chat.* A social planning app for getting from “we should” to an actual plan.
+[![m.o: start a plan, send the invite, get people out](./assets/mo-case.svg)](https://yourmo.io/)
+
+**[Open m.o →](https://yourmo.io/)** · A social planning app built around one problem: plans tend to die in the chat before anyone commits. Start a plan, send the invite, and see who’s coming.
 
 ### How I work
 
