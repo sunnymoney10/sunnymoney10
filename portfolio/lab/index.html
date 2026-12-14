@@ -1,216 +1,48 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kofi Gladney · Living Index</title><meta name="description" content="Selected work by Kofi Gladney. A Biodesign interface experiment.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Ways In — Kofi Gladney</title><meta name="description" content="An adaptive portfolio experiment: explore the project or the thinking behind it.">
 <style>
-:root{color-scheme:dark;--paper:#0e120e;--ink:#f3f1e8;--muted:#b6bcae;--signal:#e1ff83;--line:#394334;--soft:#192119}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,sans-serif}a{color:inherit}a:hover{color:var(--signal)}:focus-visible{outline:2px solid var(--signal);outline-offset:5px}button{font:inherit}.wrap{width:min(100% - 48px,1180px);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:22px;border-bottom:1px solid var(--line)}.meta{font:700 .82rem/1.4 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.label{color:var(--signal)}.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);align-items:center;gap:32px;padding-block:clamp(2rem,6vw,5rem)}h1,h2,p{margin:0}h1{font-size:clamp(3.15rem,7.7vw,7.1rem);letter-spacing:-.085em;line-height:.94;font-weight:650;max-width:10ch;margin:.35em 0 .32em}h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.081em;color:var(--signal)}.lead{color:var(--muted);max-width:42ch;font-size:clamp(1rem,1.6vw,1.18rem)}.specimen{margin:0;min-width:0}.lens{width:100%;display:block;aspect-ratio:1/.82;border:1px solid var(--line);border-radius:52% 52% 3px 3px / 56% 56% 3px 3px;background:radial-gradient(ellipse at center,#222e1c,#131a13 65%,#0e120e);overflow:hidden}.lens{position:relative}.microscope-mark{position:absolute;z-index:1;top:20%;left:7%;font:600 .67rem/1 ui-monospace,monospace;letter-spacing:.1em;color:#d6e5cc;pointer-events:none}.mode-lab .microscope-mark{color:#264b3a}@media(max-width:720px){.specimen .lens{aspect-ratio:1/.76}}.lens canvas{display:none;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.lens.canvas-ready canvas{display:block}.lens canvas:active{cursor:grabbing}.lens.canvas-ready svg{opacity:0}.time-console{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:10px 12px;margin:-19px 12px 0;position:relative;z-index:1;border:1px solid #627154;border-radius:16px;background:rgba(24,33,24,.89);box-shadow:inset 0 1px 1px #d8ffb025,0 8px 22px #05090570;backdrop-filter:blur(16px) saturate(1.4)}.time-console[hidden]{display:none}.time-console button{min-height:44px;padding:2px 9px;border:1px solid #727d66;border-radius:100px;background:#111810;color:#f3f1e8;cursor:pointer;font-weight:680}.time-console button:disabled{opacity:.55;cursor:default}.time-console label{display:grid;gap:2px;min-width:0}.time-console input{width:100%;margin:0;min-height:30px;accent-color:var(--signal);cursor:ew-resize}.time-console output{color:var(--signal);font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}.phase-label{font-size:.69rem;color:#edf3e5;letter-spacing:.08em}@media(max-width:450px){.time-console{margin-inline:5px;padding:7px 9px;gap:8px}.time-console button{font-size:.86rem}}.orbit-help{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:.84rem}.orbit-help button{color:var(--ink);min-height:44px;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.orbit-help[hidden]{display:none}.optic-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}.orbit-help{flex-wrap:wrap}.orbit-help .touch-tip{flex-basis:100%;padding-top:8px;color:#c8d0bf}.orbit-help button[aria-pressed="true"]{color:var(--signal);font-weight:750}.brightfield .lens{background:radial-gradient(ellipse at center,#fffdf3,#e9e6d6 90%);border-color:#76806b}.brightfield .microscope-mark{color:#293e32}.specimen-heading{position:absolute;left:8%;top:9%;font-size:.83rem;letter-spacing:.12em;font-weight:760;pointer-events:none}.brightfield .specimen-heading,.mode-lab .specimen-heading{color:#31463d}.lens svg{width:100%;height:100%;display:block}.tissue{transition:opacity .42s ease;transform-origin:center}.trace{fill:none;stroke:var(--signal);stroke-width:.8;opacity:.56}.structure{fill:none;stroke:var(--signal);stroke-width:1;opacity:.27}.seed{fill:var(--signal);opacity:.75}.hero-motion .seed:nth-child(3n){animation:breathe 3.6s ease-in-out 2 alternate both}.hero-motion .seed:nth-child(3n+1){animation:breathe 2.7s .15s ease-in-out 2 alternate both}@keyframes breathe{from{opacity:.27}to{opacity:1}}figcaption{display:flex;justify-content:space-between;gap:12px;color:var(--muted);padding-top:12px}.explore{border-block:1px solid var(--line);padding-block:24px}.choices{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.choices a{text-decoration:none;border:1px solid #526047;border-radius:100px;padding:10px 15px;min-height:46px}.choices a[aria-current="true"]{background:var(--signal);border-color:var(--signal);color:#151b0b;font-weight:700}.panel{padding-block:clamp(2rem,6vw,4.7rem);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:start}.panel[hidden]{display:none}h2{font-size:clamp(2.55rem,5.8vw,5.3rem);line-height:1;letter-spacing:-.065em;margin:.25em 0 .35em}.panel .body{max-width:50ch;color:var(--muted)}.aside{border-top:1px solid var(--line);padding-top:15px}.aside p{margin:10px 0 15px;color:var(--muted)}.steps{padding-left:1.3em;color:var(--muted)}.steps strong{color:var(--ink)}.steps li{margin-top:10px}.go{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.22em}.control{color:var(--muted);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}.control:hover{color:var(--signal)}.foot{border-top:1px solid var(--line);padding-block:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:15px;color:var(--muted)}.mode-work{--signal:#e1ff83}.mode-method{--signal:#9ee3cc}.mode-lab{--signal:#ffd39c}.mode-lab .lens{background:radial-gradient(ellipse at center,#fffdf3,#ecebdd 84%);border-color:#5f6555}.mode-lab .structure{stroke:var(--sample,#315c50);opacity:.54}.mode-lab .lab-seed{fill:var(--sample,#315c50);opacity:.9}.sample-0{--sample:#166e64}.sample-1{--sample:#a2472e}.sample-2{--sample:#4d5795}html.no-motion *,html.no-motion *::before,html.no-motion *::after{animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-width:720px){.wrap{width:calc(100% - 36px)}.intro,.panel{grid-template-columns:1fr}.intro{gap:26px}.lens{aspect-ratio:1/.61}.panel{gap:21px}h1{max-width:11ch}.foot{align-items:flex-start}}
-</style></head><body class="mode-work"><header class="wrap nav"><a href="../" class="meta">Back to portfolio</a><a href="https://github.com/sunnymoney10" class="meta">GitHub profile</a></header>
-<main class="wrap"><div class="intro"><div><p class="meta label">Living Index / Biodesign study</p><h1>I build for what happens <em>off-screen.</em></h1><p class="lead">Field work, energy, and getting people together in real life. I start with something people already do, then build the smallest tool that makes it better.</p></div>
-<figure class="specimen"><div class="lens"><svg viewBox="0 0 500 380" role="img" aria-labelledby="specimen-title"><title id="specimen-title">An abstract branching network</title><defs><pattern id="points" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#94a98a" opacity=".23"/></pattern></defs><rect width="500" height="380" fill="url(#points)"/><circle cx="250" cy="190" r="144" fill="none" stroke="#65745d" stroke-dasharray="2 7" opacity=".46"/><circle cx="250" cy="190" r="112" fill="none" stroke="#65745d" opacity=".23"/><g id="tissue" class="tissue"><path d="M80 260 Q200 100 250 190 T440 120 M90 150 Q200 260 250 190 T422 240 M220 315 Q266 180 240 65" stroke="#e1ff83" fill="none"/><circle cx="250" cy="190" r="8" fill="#e1ff83"/></g></svg><canvas aria-hidden="true"></canvas><span class="specimen-heading" aria-hidden="true">KG / 01</span><span class="microscope-mark" aria-hidden="true">LIVE SPECIMEN</span></div><div class="time-console" hidden><button id="play-growth" type="button">Replay</button><label for="phase"><span class="meta phase-label">Growth timeline</span><input id="phase" type="range" min="0" max="100" value="100"></label><output for="phase" id="phase-value" aria-hidden="true">100%</output></div><div class="orbit-help" hidden><span class="touch-tip" id="specimen-guide">Drag to turn. The marked cells open sections.</span><button id="rotate" type="button">Rotate specimen</button><button id="illumination" type="button" aria-pressed="false">Brightfield lighting</button></div><figcaption class="meta"><span id="pattern-label">Branching · selected work</span><span>Adaptive specimen</span></figcaption></figure></div>
-<nav class="explore" aria-label="Explore the index"><p class="meta label">What do you want to explore?</p><div class="choices">
-<a href="#work" aria-current="true"><span aria-hidden="true">1 / </span>See my work</a><a href="#method"><span aria-hidden="true">2 / </span>How I build</a><a href="#lab"><span aria-hidden="true">3 / </span>Try Biodesign</a></div></nav>
-<section class="panel" id="work" tabindex="-1" aria-labelledby="work-heading"><div><p class="meta label">Selected public work</p><h2 id="work-heading">m.o.</h2><p class="body">Plans die in the group chat when no one knows who’s actually in. m.o. gives a plan a place to land: start one, send the invite, and see who’s coming.</p></div><div class="aside"><span class="meta">From talking to going</span><ol class="steps"><li>Start a plan.</li><li>Invite the people you want there.</li><li>See who’s coming.</li></ol><a class="go" href="https://yourmo.io/">Open m.o.</a></div></section>
-<section class="panel" id="method" tabindex="-1" aria-labelledby="method-heading"><div><p class="meta label">Practice</p><h2 id="method-heading">Observe first.</h2><p class="body">The best clue is the step people already do by hand. That's where I look before I decide what the screen needs.</p></div><div class="aside"><span class="meta">Build from the workflow</span><ol class="steps"><li><strong>Observe.</strong> Notice where the software leaves people doing extra work.</li><li><strong>Build small.</strong> Give the first version one job.</li><li><strong>Verify.</strong> Test the whole workflow, not just whether the code runs.</li></ol></div></section>
-<section class="panel" id="lab" tabindex="-1" aria-labelledby="lab-heading"><div><p class="meta label">Interface experiment</p><h2 id="lab-heading">Respond like life.</h2><p class="body">A leaf turns toward light; it doesn’t move just to show it can. Here, each choice grows a different structure. Drag it to see its depth or scrub the timeline to see how signals move through it.</p></div><div class="aside"><span class="meta">What this tests</span><p>Does a page that rearranges around your intent help you get somewhere faster? This study uses three deliberately designed states. No model, tracking, or automatic actions.</p><a class="go" href="#work" data-view="work">Back to selected work</a></div></section>
-</main><footer class="wrap foot"><span>Biodesign study by Kofi Gladney</span><button class="control" id="motion" aria-pressed="false" hidden>Reduce motion</button></footer>
+:root{--paper:#f1ece4;--ink:#241b21;--muted:#5d4d55;--rule:#cbbdc4;--accent:#802e53;--spec:#281724;--pale:#fdf3f5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}h1,h2,p{margin:0}.wrap{width:min(calc(100% - 2 * clamp(20px,5vw,74px)),1170px);margin-inline:auto}.cap{font:650 .73rem/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);min-height:64px}.top a{display:flex;align-items:center;min-height:44px}.quiet{color:var(--muted)}.top a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:.25em}
+.intro{display:grid;grid-template-columns:1.1fr .58fr;gap:24px;align-items:end;padding-block:clamp(37px,8vw,103px) clamp(25px,4vw,48px)}.intro h1{font-size:clamp(3.7rem,10vw,9rem);letter-spacing:-.095em;line-height:.91;font-weight:710;margin-top:.12em}.intro h1 em{font:italic 400 1.03em Georgia,serif;letter-spacing:-.11em;color:var(--accent)}.intro p{max-width:33ch;color:var(--muted);padding-bottom:6px}.intro>.title>.cap{color:var(--accent)}
+.switch{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);gap:0}.switch a{min-height:65px;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(12px,2.8vw,28px);gap:7px;font-weight:650;font-size:clamp(.9rem,2vw,1.25rem)}.switch a+a{border-left:1px solid var(--rule)}.switch a[aria-current="true"]{background:var(--ink);color:var(--pale)}.switch a:not([aria-current="true"]):hover{background:#e9dce1}.switch span{font:.76rem/1 ui-monospace,monospace;letter-spacing:.04em}
+.stage{padding-block:clamp(24px,5vw,66px);display:grid;grid-template-columns:.9fr 1.17fr;gap:clamp(28px,6vw,88px);align-items:start;min-height:400px}.stage h2{font:400 clamp(3rem,6.4vw,6.5rem)/.91 Georgia,serif;letter-spacing:-.083em;margin:.20em 0 .27em}.stage .content>.cap{color:var(--accent)}.stage .lead{font-size:clamp(1.05rem,2vw,1.23rem);max-width:33ch;color:var(--muted)}.action{display:inline-flex;padding:9px 18px;align-items:center;justify-content:center;min-height:47px;border:1px solid var(--accent);color:var(--accent);border-radius:50px;font-weight:680;margin-top:23px;gap:14px}.action:hover{background:var(--accent);color:white}.action .disc{font-size:1.2em;line-height:1}
+.portrait{max-width:100%;aspect-ratio:1/.7;background:radial-gradient(ellipse at 50% 47%,#472444,#221925 72%);border-radius:3px;position:relative;overflow:hidden;display:grid;place-items:center;isolation:isolate;color:#f5d2e5}.portrait:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#e9c4d035 .7px,transparent .8px) 0 0 / 9px 9px;opacity:.31;z-index:-1}.portrait svg{width:100%;height:100%;overflow:visible}.portrait .ring{fill:none;stroke:#cfa4c1;stroke-width:.7;stroke-dasharray:1 7;opacity:.45}.portrait .rail{position:absolute;inset:auto 17px 13px;display:flex;justify-content:space-between;gap:8px;align-items:center}.portrait .rail span:last-child{font-size:.61rem}.content .steps{list-style:none;padding:0;margin:15px 0 0}.steps li{padding:11px 0;border-bottom:1px solid var(--rule);display:grid;gap:3px;max-width:45ch}.steps strong{letter-spacing:-.016em;font-weight:750}.steps span{color:var(--muted);font-size:.94rem}.stage figure{margin:0}.stage figcaption{margin-top:11px;color:var(--muted);font-size:.84rem}
+.foot{border-top:1px solid var(--rule);padding-block:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:15px}.text-link{min-height:44px;display:inline-flex;align-items:center;font-weight:660}.hint{font-size:.82rem;color:var(--muted)}.announce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}.stage.reveal .content{animation:enter .30s ease-out both}@keyframes enter{from{opacity:.56;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.intro{grid-template-columns:1fr;gap:12px}.stage{grid-template-columns:1fr;gap:23px}.portrait{aspect-ratio:1/.60}.stage .content{order:0}.stage figure{order:1}.switch a{min-height:62px}.foot{flex-wrap:wrap}.foot .hint{max-width:33ch}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style></head><body>
+<header class="wrap top"><a href="../" class="cap">Kofi Gladney / Portfolio</a><a href="./microscope/" class="cap quiet">Microscope</a></header>
+<main class="wrap">
+<div class="intro"><div class="title"><p class="cap">Biodesign lab / Route study</p><h1>Two ways <em>in.</em></h1></div><p>Start with the thing I made, or the decisions behind it. Same project, different route.</p></div>
+<nav class="switch" aria-label="Choose a route"><a href="#built">See what I built<span aria-hidden="true">01</span></a><a href="#thinking">See how I think<span aria-hidden="true">02</span></a></nav>
+<p class="announce" id="current" aria-live="polite"></p>
+<section class="stage" id="built" aria-labelledby="built-title"><div class="content"><p class="cap">01 / The project</p><h2 id="built-title">m.o.</h2><p class="lead">Make it out the group chat. Start a plan, invite your people, and see who’s coming.</p><a class="action" href="https://yourmo.io/">Open m.o. <span class="disc" aria-hidden="true">↗</span></a></div><figure><div class="portrait"><svg viewBox="0 0 460 290" aria-hidden="true"><ellipse class="ring" cx="230" cy="135" rx="154" ry="101"/><path d="M96 135Q164 71 230 135T364 135" fill="none" stroke="#dda5c0" opacity=".53"/><g class="specimen"><circle cx="130" cy="121" r="16" fill="#ca547d"/><circle cx="230" cy="135" r="40" fill="#e79db8"/><circle cx="329" cy="151" r="17" fill="#c65891"/></g></svg><div class="rail cap"><span>01 / Converge</span><span>Concept illustration</span></div></div><figcaption>One shared plan gives the conversation somewhere to land.</figcaption></figure></section>
+<section class="stage" id="thinking" aria-labelledby="thinking-title"><div class="content"><p class="cap">02 / Design decisions</p><h2 id="thinking-title">From maybe to yes.</h2><p class="lead">The hard part isn’t writing an invite. It’s turning a loose idea into a plan people can commit to.</p><ol class="steps"><li><strong>Give the plan a home.</strong><span>Put the details somewhere people don’t have to scroll for them.</span></li><li><strong>Let people respond for themselves.</strong><span>An invite isn’t a yes. Keep the response distinct from receiving the link.</span></li><li><strong>Make the next action obvious.</strong><span>Start a plan, send the invite, see who’s coming. Don’t make people learn the whole app first.</span></li></ol></div><figure><div class="portrait"><svg viewBox="0 0 460 290" aria-hidden="true"><ellipse class="ring" cx="230" cy="135" rx="154" ry="101"/><path d="M230 135Q172 109 108 61M230 135Q283 86 342 74M230 135Q235 186 244 226" fill="none" stroke="#dda5c0" opacity=".53"/><g class="specimen"><circle cx="230" cy="135" r="18" fill="#f2b0c5"/><circle cx="108" cy="61" r="16" fill="#be74c0"/><circle cx="342" cy="74" r="15" fill="#dd776f"/><circle cx="244" cy="226" r="18" fill="#c44d78"/></g></svg><div class="rail cap"><span>02 / Branch</span><span>Concept illustration</span></div></div><figcaption>Three decisions shape the same interaction.</figcaption></figure></section>
+</main><footer class="wrap foot"><p class="hint">Your choice changes this page. No account, tracking, or inferred profile.</p><a class="text-link" href="./microscope/">Open the microscope</a></footer>
 <script>
-(()=>{'use strict';
-const names={work:'Branching · selected work',method:'Rings · build practice',lab:'Network · Biodesign study'};
-const tabs=[...document.querySelectorAll('.choices a')], keys=Object.keys(names), tissue=document.querySelector('#tissue'), toggle=document.querySelector('#motion');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');let manual=null;
-
-const lens=document.querySelector('.lens'),canvas=lens.querySelector('canvas'),ctx=canvas.getContext('2d'),orbitHelp=document.querySelector('.orbit-help');
-const consoleEl=document.querySelector('.time-console'),phaseInput=document.querySelector('#phase'),phaseValue=document.querySelector('#phase-value'),play=document.querySelector('#play-growth');let phase=1,playStart=null,bright=false,hotspots=[],tapMode=null;const DURATION=5200;
-function updateTimeline(){const pct=String(Math.round(phase*100));phaseInput.value=pct;phaseInput.setAttribute('aria-valuetext',pct+' percent grown');phaseValue.textContent=pct+'%';play.textContent=playStart!==null?'Pause':phase===1?'Replay':'Play';play.disabled=still();}
-const colors={work:[[194,235,106],[152,191,86],[231,255,176]],method:[[123,220,195],[104,174,148],[194,242,222]],lab:[[22,110,100],[162,71,46],[77,87,149]]};
-const N=185, TAU=2*Math.PI, cam=500, anchor=[.62,.16];
-const clamp=(x,lo=0,hi=1)=>Math.min(hi,Math.max(lo,x)),mix=(x,y,p)=>x+(y-x)*p,ease=p=>p*p*(3-2*p);
-function model(type){
- const p=[],links=[];
- if(type==='work'){
-  p.push([0,0,0]);function grow(from,yaw,pitch,len,depth){if(p.length>=N)return;const s=p[from],i=p.length;
-   p.push([s[0]+Math.cos(yaw)*Math.cos(pitch)*len,s[1]+Math.sin(yaw)*Math.cos(pitch)*len,s[2]+Math.sin(pitch)*len]);links.push([from,i,depth>1?.62:.41]);if(depth>0){grow(i,yaw-.37,pitch+.28,len*.69,depth-1);grow(i,yaw+.44,pitch-.24,len*.68,depth-1);}}
-  for(let i=0;i<12;i++)grow(0,i*TAU/12,.87*Math.sin(i*2.16),52,3);
- }else if(type==='method'){
-  for(let i=0;i<N;i++){const band=Math.floor(i/37)+1,a=(i%37)/37*TAU,r=band*23+5*Math.sin(a*5+band);p.push([r*Math.cos(a),r*Math.sin(a),17*Math.sin(a*3+band)+23*Math.cos(band*.54)]);links.push([i,(i%37===36?i-36:i+1),.62]);if(i>=37&&i%5===0)links.push([i-37,i,.23]);}
- }else{
-  for(let i=0;i<N;i++){const n=(i+.5)/N,a=i*2.399963,r=134*Math.sqrt(n);p.push([r*Math.cos(a),r*Math.sin(a),39*Math.sin(i*.49)*(1-n*.3)]);for(const k of [5,8,13])if(i>=k)links.push([i-k,i,k===13?.28:.49]);}
- }
- while(p.length<N)p.push([0,0,0]);return{p,links};
-}
-const meshes=Object.fromEntries(keys.map(k=>[k,model(k)]));let width=0,height=0,yaw=anchor[0],pitch=anchor[1],spin=0,targetSpin=0,modeNow=null,fromMode=null,begun=0,wake=0,id=0,gesture=null,frame=0;
-function still(){return manual??reduced.matches}
-function resize(){if(!ctx)return;const b=lens.getBoundingClientRect();width=b.width;height=b.height;const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*d);canvas.height=Math.round(height*d);ctx.setTransform(d,0,0,d,0,0);render(performance.now())}
-function render(t){
- if(!ctx||!modeNow||!width||!height)return;
- const frozen=still(),p=frozen?1:ease(clamp((t-begun)/1000));
- if(!frozen)spin+=(targetSpin-spin)*.069;else {spin=targetSpin=0;playStart=null;}
- if(playStart!==null){phase=clamp((t-playStart)/DURATION);if(phase>=1)playStart=null;}updateTimeline();
- const anim=frozen?0:clamp((wake-t)/3400),time=(t-begun)/1000;
- const phi=yaw+spin+(p<1?.40*Math.sin(p*Math.PI):0)+(frozen?0:.29*Math.sin((1-anim)*Math.PI)*anim);
- const alp=pitch+(frozen?0:.15*Math.sin(time*2.4)*anim), sy=Math.sin(phi),cy=Math.cos(phi),sx=Math.sin(alp),cx=Math.cos(alp);
- const old=meshes[fromMode||modeNow],next=meshes[modeNow],scale=Math.min(width/355,height/285),q=[];
- ctx.clearRect(0,0,width,height);
- const light=bright||modeNow==='lab', guide=light?'rgba(38,64,54,.28)':'rgba(163,198,130,.25)';
- ctx.strokeStyle=guide;ctx.lineWidth=1;ctx.setLineDash([1,7]);ctx.beginPath();ctx.ellipse(width*.5,height*.5,148*scale,114*scale,0,0,TAU);ctx.stroke();ctx.setLineDash([]);
- for(let i=0;i<N;i++){
-  const a=old.p[i],b=next.p[i],u=mix(a[0],b[0],p),v=mix(a[1],b[1],p),w=mix(a[2],b[2],p);
-  const x=u*cy+w*sy,z=w*cy-u*sy,y=v*cx-z*sx,depth=z*cx+v*sx,pr=cam/(cam-depth);
-  const growth=ease(clamp(phase*1.48-i/N*.40));
-  q.push([width*.5+x*scale*pr*growth,height*.5+y*scale*pr*growth,depth,pr,growth]);
- }
- const rgb=(c,a)=>'rgba('+c.join(',')+','+clamp(a)+')';
- function edges(g,fade,ink,tap){
-  if(bright)ink=[[47,60,45],[69,79,59],[37,58,51]];
-  if(fade<.02)return;
-  for(let i=0;i<g.links.length;i++){const [j,k,o]=g.links[i],a=q[j],b=q[k];if(!a||!b)continue;
-   const z=clamp((a[2]+b[2]+250)/510),progress=clamp(phase*2.05-i/g.links.length*.83);
-   if(progress===0)continue;ctx.lineWidth=.52+z*.9;ctx.strokeStyle=rgb(ink[k%3],fade*o*(light?.78:.44+z*.65));ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(mix(a[0],b[0],progress),mix(a[1],b[1],progress));ctx.stroke();
-   const pulse=(phase*3.7+i*.037)%1;if(i%7===0&&phase>.05&&pulse<progress){ctx.fillStyle=rgb(ink[(k+1)%3],fade*(light?.73:.98));ctx.beginPath();ctx.arc(mix(a[0],b[0],pulse),mix(a[1],b[1],pulse),1.7+z*.85,0,TAU);ctx.fill();}
+(()=>{
+const names=['built','thinking'],nav=[...document.querySelectorAll('.switch a')],panels=Object.fromEntries(names.map(n=>[n,document.getElementById(n)]));let active=null;
+const ns='http://www.w3.org/2000/svg';
+function art(k){
+ const group=panels[k].querySelector('.specimen');
+ if(group.dataset.ready)return;
+ group.dataset.ready='1';const centers=k==='built'?[[230,136,62],[137,106,35],[321,157,33]]:[[230,133,28],[112,69,41],[345,78,38],[245,210,42]];
+ centers.forEach(([x,y,r],i)=>{
+  const pal=(k==='built'?['#ec8bb9','#ad5f98','#e5aca8']:['#e590b1','#bc88d6','#efa388','#ce669d'])[i];
+  for(let j=0;j<67;j++){const a=j*2.399963,rr=r*Math.sqrt((j+.45)/67),c=document.createElementNS(ns,'circle');
+   c.setAttribute('cx',(x+rr*Math.cos(a)).toFixed(1));c.setAttribute('cy',(y+rr*Math.sin(a)*.8).toFixed(1));c.setAttribute('r',j%9===0?2.65:1.1+(j%5)*.23);c.setAttribute('fill',j%11===0?'#ffeff0':pal);c.setAttribute('opacity',String(.38+(j%7)*.078));group.appendChild(c);
   }
- }
- const assembled=ease(clamp((phase-.34)/.66));if(fromMode&&p<1)edges(old,(1-p)*.21,colors[fromMode],false);edges(next,assembled*(fromMode?p:1),colors[modeNow],p<1);if(bright&&assembled>.15)edges(next,assembled*.33,colors[modeNow],false);
- const order=q.map((v,i)=>[i,v]).sort((a,b)=>a[1][2]-b[1][2]);
- for(const [i,v] of order){const source=next.p[i];if(source.every(x=>x===0)&&i!==0&&p>.92)continue;
-  if(v[4]<.07&&i>0)continue;
-  const z=clamp((v[2]+120)/235),pulse=frozen?0:.44*Math.sin(time*4-i*.68)*anim;
-  ctx.fillStyle=rgb(colors[modeNow][i%3],assembled*((light?.49:.27)+z*.45));ctx.beginPath();ctx.arc(v[0],v[1],Math.max(.65,(i%9===0?2.45:1.1)*v[3]+pulse),0,TAU);ctx.fill();
- }
- 
- 
- // A moving spectral band crosses the curved membrane; the texture stays fixed to the specimen.
- const spectrum=[[74,211,166],[55,187,209],[89,119,231],[184,91,224],[230,93,150],[246,131,91]];
- function spectral(t){const v=((t%1+1)%1)*spectrum.length,i=Math.floor(v),a=spectrum[i],b=spectrum[(i+1)%spectrum.length];return a.map((c,j)=>Math.round(mix(c,b[j],v-i)))}
- const angleLight=phi/TAU + phase*.69;
- // x, y, z plus an inspectable time axis.
- const offset=modeNow==='lab'?.56:modeNow==='method'?-.42:0;
- const ink=modeNow==='lab'?[[109,82,218],[42,164,121],[206,78,106]]:modeNow==='method'?[[57,202,170],[130,184,246],[163,237,131]]:[[172,233,91],[120,104,232],[81,205,148]];
- function optics(x,y,r,split,c,angle,alpha,idx){
-  if(r<2)return;const sep=r*.72*split,waist=1-.95*split;
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;
-  // Two lobes stay part of one membrane until the constriction closes.
-  const spectrumAt=angleLight+idx*.079;
-  const gradient=ctx.createLinearGradient(-r-sep,-r*.73,r+sep,r*.86);
-  gradient.addColorStop(0,rgb(spectral(spectrumAt-.29),.42));gradient.addColorStop(.26,rgb(spectral(spectrumAt-.11),.63));gradient.addColorStop(.54,rgb(spectral(spectrumAt+.04),.59));gradient.addColorStop(.80,rgb(spectral(spectrumAt+.18),.43));gradient.addColorStop(1,rgb(spectral(spectrumAt+.29),.24));
-  ctx.beginPath();ctx.moveTo(-r-sep,0);
-  ctx.bezierCurveTo(-r-sep,-r*1.33,-sep-r*.15,-r*1.16,0,-r*waist);
-  ctx.bezierCurveTo(sep+r*.15,-r*1.16,r+sep,-r*1.33,r+sep,0);
-  ctx.bezierCurveTo(r+sep,r*1.26,sep+r*.1,r*1.14,0,r*waist);
-  ctx.bezierCurveTo(-sep-r*.1,r*1.14,-r-sep,r*1.26,-r-sep,0);
-  
-  ctx.closePath();ctx.fillStyle=gradient;ctx.fill();
-  ctx.save();ctx.clip();
-  // Filaments and grain move with the material, rather than flickering like screen noise.
-  
-  for(let g=0;g<5;g++){
-   const a=g*TAU/5+phase*3.1+idx*.47, ca=Math.cos(a),sa=Math.sin(a);
-   ctx.beginPath();
-   for(let j=0;j<25;j++){
-    const k=j/24,theta=a+TAU*k*.83+Math.sin(k*5+phase*TAU)*.28;
-    const dist=r*(.12+.85*k),curl=r*.22*k;
-    const xx=(r+sep)/r*(dist*Math.cos(theta)+curl*ca),yy=dist*Math.sin(theta)+curl*sa;
-    if(j===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
-   }
-   ctx.lineCap='round';
-   ctx.strokeStyle=rgb(spectral(spectrumAt+g*.093+.22),light?.27:.39);ctx.lineWidth=Math.max(2,r*.19);ctx.stroke();
-   ctx.strokeStyle=rgb(spectral(spectrumAt+g*.093+.29),light?.51:.62);ctx.lineWidth=Math.max(.8,r*.073);ctx.stroke();
-   ctx.strokeStyle=light?'rgba(249,251,232,.45)':'rgba(240,250,221,.36)';ctx.lineWidth=Math.max(.5,r*.019);ctx.stroke();
-  }
-  const pigment=Array.from({length:9},(_,i)=>rgb(spectral(spectrumAt+(i-4)*.078),light?.57:.67));
-  const grains=r>28?235:r>14?140:74;
-  for(let k=0;k<grains;k++){const u=(k*.754877666+idx*.317)%1,v=(k*.569840296+idx*.631)%1;
-    const gx=(u*2-1)*(r+sep),gy=(v*2-1)*r*1.07,grain=Math.max(.65,r*(.018+(k%7)*.0023));
-    const band=Math.floor(clamp((u*.71+v*.29)*.999)*9);
-    ctx.fillStyle=k%8===0?'rgba(255,247,221,.54)':pigment[band];ctx.fillRect(gx,gy,grain*1.20,grain);
-  }ctx.restore();
-  ctx.strokeStyle=rgb(c,.84);ctx.lineWidth=Math.max(.7,r*.032);ctx.stroke();
-  ctx.strokeStyle=light?'rgba(255,255,246,.95)':'rgba(248,255,227,.72)';ctx.lineWidth=Math.max(.55,r*.026);ctx.beginPath();ctx.ellipse(-sep-r*.17,-r*.13,r*.59,r*.68,-.35,Math.PI*1.03,Math.PI*1.57);ctx.stroke();
-  if(split>.14){ctx.beginPath();ctx.ellipse(sep+r*.12,-r*.09,r*.56,r*.69,.22,Math.PI*1.05,Math.PI*1.52);ctx.stroke();}
-  const count=split>.035?2:1;
-  for(let n=0;n<count;n++){const d=count===1?0:(n===0?-1:1)*(sep+r*.19*split),nu=r*(count===1?.23:.16+.08*split),yoff=(n===0?1:-1)*split*r*.09;
-   ctx.beginPath();ctx.arc(d,yoff,nu,0,TAU);ctx.fillStyle=rgb(c,light?.72:.80);ctx.fill();ctx.beginPath();ctx.arc(d-nu*.23,yoff-nu*.28,nu*.31,0,TAU);ctx.fillStyle='rgba(255,255,238,.87)';ctx.fill();
-   for(let j=0;j<7;j++){const k=j*2.399+idx*.6,rad=r*(.29+j*.067);ctx.beginPath();ctx.arc(d+Math.cos(k)*rad,yoff+Math.sin(k)*rad,Math.max(.53,r*.025),0,TAU);ctx.fillStyle=rgb(c,.64);ctx.fill();}
-  }ctx.restore();
- }
- function at(x,y,z){const ax=x*cy+z*sy, az=z*cy-x*sy,ay=y*cx-az*sx,depth=az*cx+y*sx;return [width*.5+ax*scale*cam/(cam-depth),height*.5+ay*scale*cam/(cam-depth),cam/(cam-depth)]}
- const stage=phase<.32?0:phase<.60?1:phase<.80?2:3;
- const bounds=[0,.32,.60,.80,1], s=clamp((phase-bounds[stage])/(bounds[stage+1]-bounds[stage]));
- const separation=ease(clamp((s-.50)*2)),division=ease(clamp(s*1.36));
- const centers=[[0,0,0]];
- for(let lev=0;lev<stage;lev++){
-  const n=centers.length,nextC=[];
-  for(let i=0;i<n;i++){const a=offset+lev*1.94+i*2.39,r=[44,36,27][lev],c=centers[i];nextC.push([c[0]-Math.cos(a)*r,c[1]-Math.sin(a)*r,c[2]-Math.sin(a*.77)*r*.42],[c[0]+Math.cos(a)*r,c[1]+Math.sin(a)*r,c[2]+Math.sin(a*.77)*r*.42]);}
-  centers.splice(0,centers.length,...nextC);
- }
- const specimens=[];
- for(let i=0;i<centers.length;i++){const c=centers[i],a=offset+stage*1.94+i*2.39,r=[38,25,16,12][stage],center=at(...c),vector=at(c[0]+Math.cos(a)*28,c[1]+Math.sin(a)*28,c[2]+Math.sin(a*.77)*15),angle=Math.atan2(vector[1]-center[1],vector[0]-center[0]);
-  const alpha=mix(1,.87,assembled),color=spectral(angleLight+i*.079);
-  if(stage===3){const target=q[(i*22+17)%N],spread=ease(s);specimens.push([mix(center[0],target[0],spread*.70),mix(center[1],target[1],spread*.70),r*scale*center[2]*mix(1,.76,spread),0,color,angle,alpha,i]);}
-  else if(s<.56){specimens.push([center[0],center[1],r*scale*center[2],division,color,angle,alpha,i]);}
-  else{const gap=mix(r*.84,[44,36,27][stage],separation)*scale*center[2];for(const sign of [-1,1])specimens.push([center[0]+Math.cos(angle)*gap*sign,center[1]+Math.sin(angle)*gap*sign,r*scale*center[2]*mix(.71,.66,separation),0,spectral(angleLight+(i+(sign===1?1:0))*.079),angle,alpha,i]);}
- }
- 
- for(const cell of specimens){
-  if(!bright){optics(...cell);continue;}
-  const [x,y,r,d]=cell;
-  ctx.lineWidth=.75;ctx.strokeStyle='rgba(51,70,57,.55)';ctx.fillStyle='rgba(104,121,92,.085)';ctx.beginPath();ctx.ellipse(x,y,r*(1+d*.7),r*.90,cell[5],0,TAU);ctx.fill();ctx.stroke();
-  for(let j=0;j<10;j++){const ang=j*TAU/10+phase*.72,rr=r*(.54+(j%3)*.13);
-   ctx.lineWidth=.48;ctx.strokeStyle='rgba(53,74,59,.32)';ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+rr*.48*Math.cos(ang-.23),y+rr*.65*Math.sin(ang-.23),x+rr*Math.cos(ang),y+rr*Math.sin(ang));ctx.stroke();
-  }
- }
- hotspots=[];
- if(phase>.84&&specimens.length>=8){
-  const avoid=[];
-  for(const preferred of [-2.38,-.52,1.50]){
-   let strongest=null,score=-Infinity;
-   for(const s of specimens){const [x,y]=s;if(avoid.some(v=>Math.hypot(x-v[0],y-v[1])<39))continue;
-    const dx=x-width*.5,dy=y-height*.5,rank=Math.cos(Math.atan2(dy,dx)-preferred)*Math.hypot(dx,dy);
-    if(rank>score){score=rank;strongest=s;}
-   }
-   if(!strongest)continue;avoid.push(strongest);
-   const [x,y,r]=strongest,k=keys[hotspots.length];hotspots.push({x,y,r:Math.max(22,r+10),k});
-   ctx.beginPath();ctx.arc(x,y,Math.max(9,r+3.5),0,TAU);ctx.lineWidth=tapMode===k?2:1;ctx.strokeStyle=light?'#3a5344':'#ddf8b5';ctx.stroke();
-   const tagX=x+Math.max(9,r*.72),tagY=y-Math.max(8,r*.60);
-   ctx.beginPath();ctx.arc(tagX,tagY,7.2,0,TAU);ctx.fillStyle=light?'#29453a':'#e3f6bd';ctx.fill();
-   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 8px ui-monospace, monospace';ctx.fillStyle=light?'#fffdf3':'#1b281c';ctx.fillText(String(hotspots.length),tagX,tagY+.2);
-  }
- }
- canvas.dataset.hotspots=String(hotspots.length);
-
- canvas.dataset.spectral=String(spectral(angleLight));canvas.dataset.flow=phase.toFixed(3);canvas.dataset.cells=String(specimens.length);canvas.dataset.stage=['replicating','dividing','multiplying','assembling'][stage];
- frame++;canvas.dataset.frame=String(frame);canvas.dataset.yaw=phi.toFixed(3);
-}
-function loop(t){id=0;render(t);if(!still()&&!document.hidden&&(t<wake||playStart!==null||Math.abs(targetSpin-spin)>.002||gesture))id=requestAnimationFrame(loop)}
-function kick(ms=3400){wake=performance.now()+ms;if(id)cancelAnimationFrame(id);id=requestAnimationFrame(loop)}
-function draw(mode){
- document.querySelector('#specimen-title').textContent=names[mode];
- if(!ctx||mode===modeNow)return;fromMode=modeNow;modeNow=mode;begun=performance.now();phase=still()?1:0;playStart=still()?null:begun;kick(DURATION+150);
-}
-if(ctx){
- lens.classList.add('canvas-ready');orbitHelp.hidden=false;consoleEl.hidden=false;new ResizeObserver(resize).observe(lens);
- phaseInput.addEventListener('input',()=>{playStart=null;phase=Number(phaseInput.value)/100;kick(0)});
- play.addEventListener('click',()=>{if(still())return;if(playStart!==null){playStart=null;kick(0);return;}if(phase>=1)phase=0;playStart=performance.now()-phase*DURATION;kick(DURATION+150);});
- canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;gesture={id:e.pointerId,x:e.clientX,y:e.clientY,angle:yaw,tilt:pitch,active:e.pointerType==='mouse',moved:false};if(gesture.active)canvas.setPointerCapture(e.pointerId);});
- canvas.addEventListener('pointermove',e=>{if(!gesture||gesture.id!==e.pointerId)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
-  if(!gesture.active){if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy)*1.2)return;gesture.active=true;canvas.setPointerCapture(e.pointerId);}
-  if(Math.hypot(dx,dy)>7)gesture.moved=true;if(!gesture.moved)return;yaw=gesture.angle+dx*.012;pitch=clamp(gesture.tilt+dy*.009,-1.15,1.15);kick(700);
  });
- 
- canvas.addEventListener('pointerup',e=>{
-  if(!gesture)return;const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
-  if(!gesture.moved){const hit=hotspots.reduce((best,h)=>{const d=Math.hypot(h.x-x,h.y-y);return d<=h.r&&(!best||d<best.d)?{h,d}:best;},null);
-   if(hit){tapMode=hit.h.k;const hash='#'+tapMode;if(location.hash!==hash)history.pushState(null,'',hash);view(tapMode);document.getElementById(tapMode).focus({preventScroll:true});document.getElementById(tapMode).scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});}
-  }gesture=null;kick(750);
- });
- for(const ev of ['pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{if(gesture){gesture=null;kick(750)}});
- const lightSwitch=document.querySelector('#illumination');
- lightSwitch.addEventListener('click',()=>{bright=!bright;document.body.classList.toggle('brightfield',bright);lightSwitch.setAttribute('aria-pressed',String(bright));kick(0);});
-
- document.querySelector('#rotate').addEventListener('click',()=>{if(still()){yaw+=Math.PI*.44;render(performance.now())}else{targetSpin+=TAU;kick(2900)}});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&id){cancelAnimationFrame(id);id=0}else if(!document.hidden)kick(500)});
+ while(group.firstElementChild&&group.firstElementChild.getAttribute('r')>=10)group.firstElementChild.remove();
 }
-function view(raw){const mode=Object.hasOwn(names,raw)?raw:'work';document.body.classList.remove(...keys.map(k=>'mode-'+k));document.body.classList.add('mode-'+mode);tabs.forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+mode)));keys.forEach(k=>document.getElementById(k).hidden=k!==mode);document.querySelector('#pattern-label').textContent=names[mode];draw(mode);}
-function motion(){const off=manual??reduced.matches;document.documentElement.classList.toggle('no-motion',off);toggle.setAttribute('aria-pressed',String(off));if(ctx&&modeNow){if(still()&&playStart!==null){playStart=null;phase=1;}kick(0);}}
-function choose(e){if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;e.preventDefault();const mode=e.currentTarget.hash.slice(1);if(location.hash!==e.currentTarget.hash)history.pushState(null,'',e.currentTarget.hash);view(mode);if(e.currentTarget.hasAttribute('data-view'))tabs.find(a=>a.hash==='#'+mode).focus();}
-tabs.concat([...document.querySelectorAll('[data-view]')]).forEach(a=>a.addEventListener('click',choose));
-addEventListener('hashchange',()=>view(location.hash.slice(1)));toggle.hidden=false;toggle.addEventListener('click',()=>{manual=!(manual??reduced.matches);motion()});reduced.addEventListener('change',motion);motion();view(location.hash.slice(1));document.body.classList.add('hero-motion');
+function view(key,announce=false){
+ key=names.includes(key)?key:'built';if(active===key)return;active=key;
+ for(const n of names){panels[n].hidden=n!==key;panels[n].classList.toggle('reveal',announce&&n===key);}
+ nav.forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+key)));art(key);
+ if(announce)document.getElementById('current').textContent=key==='built'?'Showing the project: m.o.':'Showing design decisions.';
+}
+nav.forEach(a=>a.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);view(a.hash.slice(1),true);}));
+addEventListener('hashchange',()=>view(location.hash.slice(1),true));view(location.hash.slice(1));
 })();
 </script></body></html>
