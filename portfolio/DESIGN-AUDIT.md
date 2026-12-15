@@ -23,3 +23,9 @@ An original WebGL specimen, the 3D microscope controls, the project/design route
 - Draft GitHub markup uses a still fallback and the readable project text works without either image. Signed-out GitHub decoded the 720 px animated asset and retained the reduced-motion media selector. Still-mode selection should be verified on an OS with reduced motion enabled.
 - GitHub Pages is disabled on the profile repository. A signed-out settings check cannot enable it; the existing private prototype is not a public link. Verify the lab's public route and no-login entry before linking it from the profile. No approval to publish private material is assumed.
 - Before shipping: verify still-mode in GitHub and anonymous lab access, then test physical iPhone Safari. Keep the current profile live until those checks pass. No changes to other projects or existing private preview settings.
+
+## End-to-end and security follow-up
+- Signed-out GitHub decoded the motion image and linked to the live m.o. Welcome page. The source link now points to a concrete Markdown file.
+- With the site policy applied, Cloud Chromium exercised work navigation, project and design rationale, division and reform, the microscope keyboard timeline from 0 to 100, illumination, reduced motion, and route changes. The opening's text and links remain available with JavaScript disabled.
+- Static review found no third-party scripts, analytics, data forms, or client API calls. Only intentional external navigation to GitHub and m.o. remains. The pages restrict scripts and assets and block browser connections, embedded objects, and form submissions. Inline lab scripts are hash-locked. Outbound navigation uses no-referrer.
+- Check HTTPS and deployment response headers, anonymous microscope access, and physical iPhone Safari before release. No changes to production or the private Site's access.
