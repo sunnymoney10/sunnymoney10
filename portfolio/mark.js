@@ -19,6 +19,8 @@ uniform vec2 tilt;
 uniform float phase;
 uniform float time;
 uniform float mobile;
+uniform float magnify;
+uniform vec4 finger;
 
 float hash(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
 mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -85,7 +87,13 @@ vec4 growthField(vec2 q){
 void main(){
  vec2 px=(2.*gl_FragCoord.xy-size)/size.y;
  px-=vec2(.015,.01+phase*.035);
- px*=mix(1.28,1.35,mobile);
+ vec2 probe=((finger.xy*2.-1.)*size)/size.y-vec2(.015,.01+phase*.035);
+ float z=magnify>0.?magnify:1.;
+ float distanceToProbe=length(px-probe);
+ float ring=exp(-pow((distanceToProbe-finger.z*.63)*13.,2.))*(1.-smoothstep(.15,1.,finger.z));
+ float press=exp(-distanceToProbe*distanceToProbe*7.)*finger.w;
+ px+=normalize(px-probe+vec2(.0001))*(.032*ring+.105*press);
+ px*=mix(1.28,1.35,mobile)/z;
  if(dot(px,px)>5.2){gl_FragColor=vec4(0.);return;}
  vec3 ro=vec3(0.,0.,4.45), rd=normalize(vec3(px,-2.95));
  float d=0.,ray=.0;
@@ -130,40 +138,105 @@ if(!vertexShader||!fragmentShader)return;
 const pr=gl.createProgram();gl.attachShader(pr,vertexShader);gl.attachShader(pr,fragmentShader);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
 gl.useProgram(pr);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const a=gl.getAttribLocation(pr,'corner');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-const u=Object.fromEntries(['size','tilt','phase','time','mobile'].map(k=>[k,gl.getUniformLocation(pr,k)]));
+const u=Object.fromEntries(['size','tilt','phase','time','mobile','magnify','finger'].map(k=>[k,gl.getUniformLocation(pr,k)]));
 const control=document.querySelector('.specimen-control');
 let manualPhase=null;
 const rm=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width: 750px)');let visible=true, frameId=0,last=0,start=performance.now(),until=start+4800, phase=0,scrollPhase=0,yaw=0,pitch=0,currentX=0,currentY=0,pointer=null,available=true;
+let zoom=1,currentZoom=1, pinch=null, probe=[.5,.5], rippleAt=0, pressAt=0;
+const active=new Map();
+const clampZoom=n=>Math.max(.82,Math.min(1.52,n));
 const unit=x=>Math.min(1,Math.max(0,x));
 function resize(){if(!available)return;const r=plate.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,1.15,910/r.width,720/r.height);cv.width=Math.max(1,Math.floor(r.width*q));cv.height=Math.max(1,Math.floor(r.height*q));gl.viewport(0,0,cv.width,cv.height);draw(performance.now());}
 function draw(t){if(!available)return;const time=rm.matches?0:Math.min(9,(t-start)/2200);
  phase=rm.matches?scrollPhase:phase+(scrollPhase-phase)*.20;
- currentX+= (yaw-currentX)*.15;currentY+=(pitch-currentY)*.15;
+ currentX=rm.matches?yaw:currentX+(yaw-currentX)*.15;
+ currentY=rm.matches?pitch:currentY+(pitch-currentY)*.15;
+ const charge=rm.matches||!pressAt?0:unit((t-pressAt-100)/550);
+ const age=rm.matches||!rippleAt?1:unit((t-rippleAt)/680);
+ const target=clampZoom(zoom+charge*.16);
+ currentZoom=rm.matches?target:currentZoom+(target-currentZoom)*.20;
+ gl.uniform1f(u.magnify,currentZoom);gl.uniform4f(u.finger,probe[0],probe[1],age,charge);
+ cv.dataset.zoom=currentZoom.toFixed(3);cv.dataset.ripple=age.toFixed(3);cv.dataset.pressure=charge.toFixed(3);
  gl.uniform2f(u.size,cv.width,cv.height);gl.uniform2f(u.tilt,currentX,currentY);
  gl.uniform1f(u.phase,phase);gl.uniform1f(u.time,time);gl.uniform1f(u.mobile,narrow.matches?1:0);gl.drawArrays(gl.TRIANGLES,0,3);
  cv.dataset.phase=phase.toFixed(3);cv.dataset.yaw=currentX.toFixed(3);plate.classList.add('webgl');
 }
-function loop(t){frameId=0;if(t-last>=33||rm.matches){draw(t);last=t;}if(!rm.matches&&visible&&!document.hidden&&(t<until||Math.abs(scrollPhase-phase)>.003||Math.abs(yaw-currentX)>.01||pointer))frameId=requestAnimationFrame(loop);}
+function loop(t){frameId=0;if(t-last>=33||rm.matches){draw(t);last=t;}if(!rm.matches&&visible&&!document.hidden&&(t<until||Math.abs(scrollPhase-phase)>.003||Math.abs(yaw-currentX)>.01||Math.abs(zoom-currentZoom)>.009||pointer))frameId=requestAnimationFrame(loop);}
 function wake(ms=480){if(!available||!visible)return;until=Math.max(until,performance.now()+ms);if(!frameId)frameId=requestAnimationFrame(loop);}
 function scroll(){
  const limit=Math.max(1,Math.min(hero.clientHeight*.58,document.documentElement.scrollHeight-innerHeight));
  scrollPhase=manualPhase===null?unit(scrollY/limit):manualPhase;
  if(rm.matches)draw(performance.now());else wake();
 }
-if(control){
- control.hidden=false;
- control.addEventListener('click',()=>{
-   const divided=manualPhase!==1;
-   manualPhase=divided?1:0;
-   control.textContent=divided?'Reform specimen':'Divide specimen';
-   scroll();
- });
+function divide(){
+ const divided=manualPhase!==1;manualPhase=divided?1:0;
+ if(control)control.textContent=divided?'Reform specimen':'Divide specimen';
+ scroll();
 }
+if(control){control.hidden=false;control.addEventListener('click',divide);}
+plate.tabIndex=0;
+plate.setAttribute('aria-describedby','culture-hint culture-keys');
+const hint=document.getElementById('culture-hint');if(hint)hint.hidden=false;
+plate.addEventListener('keydown',e=>{
+ if(![' ','Enter','+','=','-','_','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Escape'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+ e.preventDefault();
+ if(e.key===' '||e.key==='Enter'){divide();return;}
+ if(e.key==='+'||e.key==='=')zoom=clampZoom(zoom+.16);
+ else if(e.key==='-'||e.key==='_')zoom=clampZoom(zoom-.16);
+ else if(e.key==='ArrowLeft')yaw-=.33;
+ else if(e.key==='ArrowRight')yaw+=.33;
+ else if(e.key==='ArrowUp')pitch=Math.min(1.1,pitch+.2);
+ else if(e.key==='ArrowDown')pitch=Math.max(-1.1,pitch-.2);
+ else {zoom=1;yaw=0;pitch=0;manualPhase=0;if(control)control.textContent='Divide specimen';scroll();}
+ if(rm.matches)draw(performance.now());else wake(620);
+});
 new ResizeObserver(resize).observe(plate);new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake(300);}).observe(hero);
 addEventListener('scroll',scroll,{passive:true});rm.addEventListener('change',()=>{resize();wake(200)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
-plate.addEventListener('pointerdown',e=>{if(rm.matches||e.button!==0)return;pointer={id:e.pointerId,x:e.clientX,y:e.clientY,i:yaw,j:pitch,drag:e.pointerType==='mouse'};if(pointer.drag)plate.setPointerCapture(e.pointerId);});
-plate.addEventListener('pointermove',e=>{if(!pointer||e.pointerId!==pointer.id||rm.matches)return;let dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(!pointer.drag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.3)return;pointer.drag=true;plate.setPointerCapture(e.pointerId);}yaw=Math.min(4,Math.max(-4,pointer.i+dx*.014));pitch=Math.min(1.1,Math.max(-1.1,pointer.j+dy*.009));wake();});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])plate.addEventListener(ev,()=>{pointer=null});
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();available=false;if(control)control.hidden=true;plate.classList.remove('webgl');if(frameId){cancelAnimationFrame(frameId);frameId=0;}});
+const point=e=>[e.clientX,e.clientY];
+function target(e){
+ const r=plate.getBoundingClientRect();
+ probe=[unit((e.clientX-r.left)/r.width),1-unit((e.clientY-r.top)/r.height)];
+}
+function span(){const [a,b]=[...active.values()];return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):0;}
+plate.addEventListener('pointerdown',e=>{
+ if(e.button!==0||active.size>=2)return;
+ active.set(e.pointerId,point(e));
+ if(active.size===2){
+  pinch={span:Math.max(18,span()),zoom};pointer=null;pressAt=0;
+  for(const id of active.keys())try{plate.setPointerCapture(id);}catch{}
+  wake(500);return;
+ }
+ target(e);const started=performance.now();
+ pointer={id:e.pointerId,x:e.clientX,y:e.clientY,i:yaw,j:pitch,started,drag:false};
+ pressAt=started;
+ if(e.pointerType==='mouse')try{plate.setPointerCapture(e.pointerId);}catch{}
+ if(!rm.matches)wake(700);
+});
+plate.addEventListener('pointermove',e=>{
+ if(!active.has(e.pointerId))return;
+ active.set(e.pointerId,point(e));
+ if(pinch){if(active.size===2){zoom=clampZoom(pinch.zoom*span()/pinch.span);if(rm.matches)draw(performance.now());else wake(400);}return;}
+ if(!pointer||e.pointerId!==pointer.id)return;
+ const dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;
+ if(!pointer.drag){
+  if(Math.hypot(dx,dy)<8)return;
+  if(e.pointerType==='touch'&&Math.abs(dx)<Math.abs(dy)*1.2){pressAt=0;return;}
+  pointer.drag=true;pressAt=0;
+  try{plate.setPointerCapture(e.pointerId);}catch{}
+ }
+ yaw=pointer.i+dx*.014;pitch=Math.min(1.1,Math.max(-1.1,pointer.j+dy*.009));
+ if(rm.matches)draw(performance.now());else wake();
+});
+function release(e){
+ if(!active.has(e.pointerId))return;
+ active.delete(e.pointerId);
+ if(pinch){if(active.size===0)pinch=null;return;}
+ const prior=pointer;pointer=null;const charged=pressAt&&performance.now()-pressAt>=520;pressAt=0;
+ if(!prior||prior.id!==e.pointerId||e.type!=='pointerup')return;
+ if(!prior.drag&&charged){divide();return;}
+ if(!prior.drag&&!rm.matches){target(e);rippleAt=performance.now();wake(740);}
+}
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])plate.addEventListener(ev,release);
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();available=false;if(control)control.hidden=true;if(hint)hint.hidden=true;plate.removeAttribute('tabindex');plate.classList.remove('webgl');if(frameId){cancelAnimationFrame(frameId);frameId=0;}});
 scroll();resize();wake(2600);
 })();
