@@ -33,3 +33,8 @@ An original WebGL specimen, the 3D microscope controls, the project/design route
 ## Biofuturistic design pass
 - Gave the specimen a ribbed, blue-green membrane and dark microscope field. Sharpened the wordmark and labels without adding animated UI chrome. New GitHub still and motion image are generated from the same shader.
 - Added a clearly labeled sample late-skate invite. Both choices update local text only; no data is entered, stored, or sent. The strong site policy remains in place and the edited lab script hash was regenerated. Verified both outcomes, WebGL division, the design-rationale route, and the keyboard microscope timeline in Chromium. Still draft-only.
+
+## Glass and biodiversity refinement
+- A rounded microscope lens has a separate specular rim and a legible translucent label. Glass is confined to the optical chamber; body text and controls keep a solid surface.
+- The shader renders a dividing membrane, a hollow lantern form, cyan spore clusters, and a small lobed bud, not repeated copies of one object. Both GitHub images were regenerated from the shader, and the static fallback includes distinct neighboring forms.
+- Chromium verified the revised lens and WebGL division; the signed-out security restrictions are unchanged. Hosting and physical iPhone checks still gate release.

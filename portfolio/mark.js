@@ -30,7 +30,16 @@ float mem(vec3 p,vec3 center,float radius,float seed){
  float ridges=sin(q.y*19.+q.x*3.5+2.1*sin(q.z*4.4+q.x*3.5));
  return length(q)-radius+.048*folds+.031*ridges+.012*sin(q.z*24.+q.x*6.+seed);
 }
+float spores(vec3 p){
+ vec3 a=p-vec3(-1.12,.59,.12), b=p-vec3(.99,.54,-.11), c=p-vec3(.82,-.72,.17);
+ float lantern=abs(length(a*vec3(.86,1.5,1.04))-.29)-.057;
+ lantern=max(lantern,-a.y-.16);
+ float beads=min(length(b)-.154,min(length(b-vec3(.23,.08,-.08))-.085,length(b+vec3(.02,.21,.055))-.073));
+ float bud=length(c*vec3(1.05,1.45,.9))-(.19+.029*sin(atan(c.y,c.x)*5.));
+ return min(lantern,min(beads,bud));
+}
 float form(vec3 p){
+ float secondary=spores(p);
  p.xz=turn(tilt.x*.64+.32+time*.12)*p.xz;
  p.yz=turn(tilt.y*.52-.27)*p.yz;
  p.xy=turn(-.38+phase*.45)*p.xy;
@@ -39,7 +48,7 @@ float form(vec3 p){
  vec3 c0=-s*.71*axis,c1=s*.95*axis;
  float f0=mem(p,c0,mix(.88,.63,s),.16);
  float f1=mem(p,c1,mix(.48,.56,s),1.37);
- return blend(f0,f1,mix(.46,.07,s));
+ return min(secondary,blend(f0,f1,mix(.46,.07,s)));
 }
 vec3 grad(vec3 p){
  vec2 h=vec2(.004,0.);
@@ -55,6 +64,7 @@ void main(){
  for(int i=0;i<52;i++){vec3 pos=ro+rd*ray;d=form(pos);if(d<.002||ray>7.)break;ray+=d*.79;}
  if(ray>7.||d>.006){gl_FragColor=vec4(0.);return;}
  vec3 p=ro+rd*ray,n=grad(p),v=-rd;
+ float satellite=1.-smoothstep(.004,.017,abs(spores(p)));
  float f=max(dot(n,v),0.);
  float rim=pow(max(0.,1.-f),2.25);
  vec3 ref=reflect(rd,n);
@@ -77,7 +87,11 @@ void main(){
  inner*=.76+lacquer*.24;
  vec3 col=inner+vec3(.63,.96,.89)*soft*.28+vec3(.94,1.,.83)*key*.83+vec3(.36,.87,.94)*fill*.24;
  col+=rim*mix(vec3(.23,.57,.72),vec3(.61,.91,.55),tint)+pow(rim,3.)*vec3(.13,.27,.26);
- col+=(hash(gl_FragCoord.xy)-.5)*.047;
+ vec3 sideLight=mix(vec3(.89,.63,.34),vec3(.47,.89,.91),smoothstep(-.72,.69,p.x));
+ col=mix(col,sideLight*(.24+.32*light)+col*.38+vec3(.93,1.,.91)*(.41*rim+.72*key),satellite*.91);
+ float dualRim=pow(max(0.,1.-f),7.);
+ col+=dualRim*vec3(.22,.51,.44)+pow(max(0.,1.-f),12.)*vec3(.24,.13,.07);
+ col+=(hash(gl_FragCoord.xy)-.5)*.033;
  gl_FragColor=vec4(clamp(col,0.,1.),clamp((.87+rim*.11)*smoothstep(0.,.24,f),0.,1.));
 }`;
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){console.warn('Living mark:',gl.getShaderInfoLog(s));return null}return s;}
