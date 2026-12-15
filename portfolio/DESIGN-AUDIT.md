@@ -38,3 +38,6 @@ An original WebGL specimen, the 3D microscope controls, the project/design route
 - A rounded microscope lens has a separate specular rim and a legible translucent label. Glass is confined to the optical chamber; body text and controls keep a solid surface.
 - The shader renders a dividing membrane, a hollow lantern form, cyan spore clusters, and a small lobed bud, not repeated copies of one object. Both GitHub images were regenerated from the shader, and the static fallback includes distinct neighboring forms.
 - Chromium verified the revised lens and WebGL division; the signed-out security restrictions are unchanged. Hosting and physical iPhone checks still gate release.
+
+## Observing living systems
+The conceptual sequence is tension → cell division → a narrow release → branching signal. The branching paths grow as the split progresses and retreat on reform. This is a fictional microbiology-inspired shader, not scientific footage or a literal model of either cells or atoms. The field stays static at rest, can be explored on demand, and uses existing reduced-motion and no-WebGL fallbacks. The application, mock invite, and security policy are unchanged. Verified the shader and phase movement in Chromium, plus the first and split frames of the GitHub render. Draft only.

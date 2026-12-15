@@ -54,6 +54,34 @@ vec3 grad(vec3 p){
  vec2 h=vec2(.004,0.);
  return normalize(vec3(form(p+h.xyy)-form(p-h.xyy),form(p+h.yxy)-form(p-h.yxy),form(p+h.yyx)-form(p-h.yyx)));
 }
+float filament(vec2 q,vec2 origin,vec2 tip,float bend,float reach,float key){
+ vec2 axis=tip-origin; float t=clamp(dot(q-origin,axis)/dot(axis,axis),0.,1.);
+ vec2 crossAxis=normalize(vec2(-axis.y,axis.x));
+ float arch=sin(3.14159*t);
+ vec2 locus=mix(origin,tip,t)+crossAxis*(arch*bend+sin(17.*t+key)*arch*.019);
+ float d=length(q-locus);
+ float grown=1.-smoothstep(reach-.055,reach,t);
+ float thread=exp(-d*d/.000075)*grown;
+ float wave=exp(-d*d/.00038)*exp(-pow((t-reach+.10)*9.,2.))*grown;
+ return (thread*.65+wave*.38)*smoothstep(.0,.15,reach);
+}
+vec4 growthField(vec2 q){
+ float reach=smoothstep(.10,.98,phase);
+ float a=filament(q,vec2(-.22,-.05),vec2(-.98,.55),.19,reach,0.);
+ float b=filament(q,vec2(.36,.04),vec2(.94,.52),-.21,reach,.7);
+ float c=filament(q,vec2(.36,.04),vec2(.76,-.65),.18,reach,.9);
+ float d=filament(q,vec2(-.32,-.09),vec2(-1.35,-.20),.16,reach*.83,1.4);
+ float e=filament(q,vec2(-.68,.18),vec2(-1.31,.64),-.10,max(0.,reach*1.55-.60),1.);
+ float f=filament(q,vec2(.67,.27),vec2(1.33,.63),.12,max(0.,reach*1.4-.49),1.4);
+ float g=filament(q,vec2(.49,-.40),vec2(1.33,-.80),-.16,max(0.,reach*1.61-.68),.7);
+ float discharge=exp(-pow((phase-.55)*7.,2.));
+ vec2 seam=q-vec2(.12,.13);
+ float core=exp(-dot(seam*vec2(1.2,.78),seam*vec2(1.2,.78))*42.)*discharge*.17;
+ float ring=exp(-pow((length(seam*vec2(1.04,1.17))-(.16+.49*reach))*27.,2.))*.09*discharge;
+ float strength=clamp((a+b+c)*.47+(d+e+f+g)*.29+core+ring,0.,.76);
+ vec3 color=mix(vec3(.55,.84,.62),vec3(.92,.96,.68),smoothstep(.05,.41,core+ring+.13*(a+b)));
+ return vec4(color,strength);
+}
 void main(){
  vec2 px=(2.*gl_FragCoord.xy-size)/size.y;
  px-=vec2(.015,.01+phase*.035);
@@ -62,7 +90,7 @@ void main(){
  vec3 ro=vec3(0.,0.,4.45), rd=normalize(vec3(px,-2.95));
  float d=0.,ray=.0;
  for(int i=0;i<52;i++){vec3 pos=ro+rd*ray;d=form(pos);if(d<.002||ray>7.)break;ray+=d*.79;}
- if(ray>7.||d>.006){gl_FragColor=vec4(0.);return;}
+ if(ray>7.||d>.006){gl_FragColor=growthField(px);return;}
  vec3 p=ro+rd*ray,n=grad(p),v=-rd;
  float satellite=1.-smoothstep(.004,.017,abs(spores(p)));
  float f=max(dot(n,v),0.);
@@ -91,6 +119,8 @@ void main(){
  col=mix(col,sideLight*(.24+.32*light)+col*.38+vec3(.93,1.,.91)*(.41*rim+.72*key),satellite*.91);
  float dualRim=pow(max(0.,1.-f),7.);
  col+=dualRim*vec3(.22,.51,.44)+pow(max(0.,1.-f),12.)*vec3(.24,.13,.07);
+ float tension=exp(-pow((phase-.53)*8.,2.))*exp(-pow((p.x-.07)*8.,2.));
+ col+=tension*vec3(.12,.22,.10);
  col+=(hash(gl_FragCoord.xy)-.5)*.033;
  gl_FragColor=vec4(clamp(col,0.,1.),clamp((.87+rim*.11)*smoothstep(0.,.24,f),0.,1.));
 }`;
