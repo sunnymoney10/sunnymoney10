@@ -2,17 +2,17 @@
 
 **I build for life off-screen.**
 
+I’m a product builder. I start with situations I know firsthand: working in the field, making an energy decision, or being the friend who has to turn “we should go” into an actual plan.
+
+### m.o. / Make it out the group chat
+
+A social planning app that gives the group one place for the details and a clear way to say who’s in.
+
+**[Try the live app ↗](https://yourmo.io/)** · [See what changed on the welcome page](./portfolio/mo-welcome.md)
+
 <picture>
   <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/living-index-motion.gif">
-  <img src="./assets/living-index-still.png" alt="Living Index: a glass-like specimen from The Gathering, a study of how one invite becomes a group plan." width="720">
+  <img src="./assets/living-index-still.png" alt="The Gathering, a glass-like living form that divides, inspired by how one invitation becomes a group plan." width="720">
 </picture>
 
-### 01 / m.o.
-
-Dinner doesn’t need another group chat. It needs a time and people who’ll show up. **[Try m.o. ↗](https://yourmo.io/)** · **[See the tested welcome release](https://github.com/sunnymoney10/m.o/pull/201)**
-
-### 02 / Living Index
-
-**The Gathering** is a Biodesign experiment. One form divides in real time, like one invite becoming a group plan. **[Explore the source ↗](./portfolio/README.md)**
-
-My ideas start in the same place: noticing where real life gets stuck. The work can look unrelated. The reason for building it isn’t.
+**Living Index** is my experiment in interfaces that behave like living things. The motion is part of how the interface tells the story. [Explore the design study and source](./portfolio/README.md).
