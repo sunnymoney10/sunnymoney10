@@ -51,3 +51,11 @@ The light now starts at one hub, then propagates through differently paced warm,
 
 ## Material has a second layer
 The more polished reference here is a living cross-section, not cartoon imagery: magnification reveals subtle inner channels rendered inside the membrane. The same pulse travels through an interior layer as well as through the connecting field. No new pages, chrome, data or permissions. Chromium verified a 1.46× view, a touch pulse, and visible inner detail in the original art. The GIF remains the calmer opening view; the reveal belongs to the interactive experience. Physical iPhone and public hosting checks remain open.
+
+## Follower journey, not just a hero
+- README: short shader animation and still fallback, direct public m.o. link and its release evidence, concrete source file. The hosted microscope link is not in the public profile until it is ready.
+- Opening: one route to the work and one to close observation. Asset position, color and focus remain legible without relying on animation to communicate the main content. Try either sample date: its action lights up a three-stage chain, then shows the resulting copyable invite. It is fictional; nothing is sent or stored.
+- Case study: public product vs. rationale choices, real release link, and labeled counts for what the visitor can verify. Not usage, attendance, conversion or growth claims.
+- Microscope: the same masthead, pale editorial surfaces, and dark glass around the sample; not a second homepage. Branch, Rings and Network are study modes. Their timelines, rotation, lighting, keyboard inputs, playback, and reduced-motion option remain in place.
+- Latest local Chromium: both dates produced the right invite and all three chain stages; both case routes, evidence visibility, links to microscope and back to case, play/pause, scrub to start/end, rotation, lighting, all three modes and reduced motion exercised. Public GitHub proof: m.o. #201 is merged. Browser-size checks, not real iPhone.
+- Before saying “ready”: check all three pages at both narrow phone widths and physical iPhone Safari, no-WebGL and reduced motion, signed-out public link and HTTPS headers, no regressions to other repositories, and no new facts that are not source-backed.

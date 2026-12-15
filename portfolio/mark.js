@@ -2,10 +2,16 @@
 const demo=document.querySelector('.demo');
 if(demo){
  const buttons=[...demo.querySelectorAll('button[data-demo-night]')], output=demo.querySelector('.demo-output');
+ const stages=[...document.querySelectorAll('.chain li')];let chainTimer=0;
  demo.hidden=false;
  for(const btn of buttons)btn.addEventListener('click',()=>{
   for(const other of buttons) other.setAttribute('aria-pressed',String(other===btn));
-  output.textContent='Sample invite: Late skate, '+btn.dataset.demoNight+'. You in?';
+  clearTimeout(chainTimer);
+  stages[1]?.classList.add('is-on');stages[2]?.classList.remove('is-on');
+  const complete=()=>{stages[2]?.classList.add('is-on');output.textContent='Sample invite: Late skate, '+btn.dataset.demoNight+'. You in?';};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)complete();
+  else {output.textContent='Two friends are interested.';chainTimer=setTimeout(complete,220);}
+
  });
 }
 const plate=document.querySelector('.plate'),cv=plate.querySelector('canvas'),hero=document.querySelector('.hero');

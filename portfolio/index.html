@@ -26,6 +26,10 @@ figure{margin:0;min-width:0}.plate{position:relative;isolation:isolate;overflow:
 .demo{padding:0;margin:11px 0 0;border:0}.demo button{font:650 .91rem system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);min-height:44px;padding:0 12px;margin:8px 8px 0 0;cursor:pointer}
 .demo button:is(:hover,:focus-visible){border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
 .demo button[aria-pressed=true]{background:var(--ink);color:var(--bright);border-color:var(--ink)}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:19px 0 4px;color:var(--muted)}
+.chain li{display:grid;gap:4px;padding:7px 7px 0 0;border-top:2px solid var(--line);font-size:.78rem;line-height:1.35}
+.chain li strong{font:600 .75rem ui-monospace,monospace}
+.chain li.is-on{color:var(--accent);border-color:var(--accent);font-weight:650}
 .demo small{display:block;margin-top:10px;color:var(--muted)}.demo-output{margin-top:13px;min-height:1.55em;font-weight:650;color:var(--accent)}
 .footer{border-block:1px solid var(--line) 0;font-size:.88rem}
 .skip{position:absolute;top:-100px;left:10px;padding:10px;background:var(--bright)}.skip:focus{top:5px;z-index:3}
@@ -45,13 +49,18 @@ figure{margin:0;min-width:0}.plate{position:relative;isolation:isolate;overflow:
    <g opacity=".75" fill="none" stroke="#c5e8ba" stroke-width="4"><path d="M118 105a28 16 30 1 1-37 12 28 16 30 0 1 37-12z"/><ellipse cx="478" cy="131" rx="18" ry="12"/><circle cx="505" cy="109" r="6"/><circle cx="500" cy="156" r="7"/></g></svg></div><canvas aria-hidden="true"></canvas><span class="plate-label" aria-hidden="true">KG/01 · LIVING CROSS-SECTION</span><span class="lens-rim"></span></div>
 <figcaption id="gathering"><strong>The Gathering</strong><span class="figure-note"><button class="specimen-control" type="button" hidden>Divide specimen</button></span></figcaption><p class="interaction-note" id="culture-detail">Different forms, one signal.</p><p class="interaction-note" id="culture-hint" hidden>Tap to ripple. Drag to swirl. Pinch to zoom. Press and hold to split.</p><p id="culture-keys" class="visually-hidden">Use arrow keys to turn, plus and minus to zoom, Space to divide or reform, and Escape to reset.</p></figure>
 </section><section class="wrap" id="work" aria-labelledby="mo"><div class="work-grid">
-<div><span class="kicker">01 / Social planning</span><h2 id="mo">m.o.</h2><p>Plans don’t die because nobody wants to go. They die when one friend has to chase every answer. m.o. gives the group one plan to share and a clear way to say who’s in.</p><a class="action" href="https://yourmo.io/">Try m.o. ↗</a></div>
+<div><span class="kicker">01 / Social planning</span><h2 id="mo">m.o.</h2><p>Plans don’t die because nobody wants to go. They die when one friend has to chase every answer. m.o. gives the group one plan to share and a clear way to say who’s in.</p><div class="actions"><a class="action" href="https://yourmo.io/">Try m.o. ↗</a><a class="action" href="./lab/#built">Read the case study</a></div></div>
 <aside class="case-proof" aria-labelledby="example-title"><span class="kicker">Try a sample plan</span><strong id="example-title">“I’d go if you go.”</strong>
-<p>You saved late skate. Two friends are interested. Pick a night to see what you’d send.</p>
+<p>You saved late skate. Pick a night and watch the idea turn into an invite.</p>
+<ol class="chain" aria-label="Sample plan sequence">
+ <li class="is-on"><strong>01</strong><span>Idea saved</span></li>
+ <li><strong>02</strong><span>Two friends interested</span></li>
+ <li><strong>03</strong><span>Invite drafted</span></li>
+</ol>
 <fieldset class="demo" aria-label="Pick a sample night" hidden>
 <button type="button" aria-pressed="false" data-demo-night="Friday at 8">Fri · 8 p.m.</button><button type="button" aria-pressed="false" data-demo-night="Saturday at 7">Sat · 7 p.m.</button>
 <div class="demo-output" role="status" aria-live="polite"></div><small>Example only. Nothing gets sent or saved.</small>
 </fieldset><noscript><p>Sample invite: “Late skate, Saturday at 7. I’d go if you go.”</p></noscript>
 </aside>
-</div></section></main><footer class="footer wrap"><span>Kofi Gladney / Living Index</span><a class="action" href="./lab/">Explore how it was built</a></footer>
+</div></section></main><footer class="footer wrap"><span>Kofi Gladney / Living Index</span><a class="action" href="./lab/">Read the case study</a></footer>
 <script src="./mark.js" defer></script></body></html>

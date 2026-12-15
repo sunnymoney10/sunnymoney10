@@ -9,7 +9,7 @@
 
 ### 01 / m.o.
 
-Dinner doesn’t need another group chat. It needs a time and people who’ll show up. **[Try m.o. ↗](https://yourmo.io/)**
+Dinner doesn’t need another group chat. It needs a time and people who’ll show up. **[Try m.o. ↗](https://yourmo.io/)** · **[See the tested welcome release](https://github.com/sunnymoney10/m.o/pull/201)**
 
 ### 02 / Living Index
 
