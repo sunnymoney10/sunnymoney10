@@ -1,0 +1,25 @@
+# Living Index / Release audit
+
+## What we kept
+An original WebGL specimen, the 3D microscope controls, the project/design route study, the signed-out m.o. link, and a static fallback. No changes to m.o. or FieldMind. The profile’s own release is not a substitute for a publicly reachable lab.
+
+## What changed
+- **One visual idea:** The Gathering. A material study of how one invite becomes a group plan, not an animation attached to a generic bio.
+- **Less UI:** one sentence and the links to work and the microscope are outside the canvas. Visitors can skip the experiment.
+- **Motion with a purpose:** the GitHub image is a single 3.12-second pass rendered from the portfolio’s shader, with a still as the default image. On the companion page, motion belongs to the specimen; the page and the project links stay stable.
+- **Proof:** m.o. is a real project with a direct link. The sample dinner invite is illustrative, not represented as a live event or a field result.
+
+## Benchmarks
+| Reference | Standard applied |
+|---|---|
+| [Joshua Comeau’s GitHub](https://github.com/joshwcomeau) | The pinned artifact tells visitors what they can actually explore. Use an immediate project link, not a list of tools. |
+| [Simon Willison’s GitHub](https://github.com/simonw) | A plain-language first line and genuine work. No badges or fabricated activity. |
+| [Bruno Simon’s GitHub](https://github.com/brunosimon) and [portfolio](https://bruno-simon.com/) | The portfolio is a demonstration of the craft. Direct 3D interaction belongs off GitHub; GitHub stays a useful index. |
+| [Moonlitt, 2026 Apple Design Awards](https://developer.apple.com/design/awards/) | Motion helps you inspect the thing. Keep controls visible; never put the project behind a gesture. |
+| [2026 Figma design trends](https://www.figma.com/resource-library/web-design-trends/) and [Webflow’s 2026 examples](https://webflow.com/blog/web-design-trends-2026) | Expressive type and tactile motion without trend accumulation: paper and glass, not an all-glass interface. |
+
+## Verified and open
+- Cloud Chromium: new opening renders WebGL; routes to work and the microscope; microscope timeline reaches 100%; lighting and reduced-motion controls were exercised on the preserved lab. The still and the split frame were visually checked. This was not a physical iPhone check.
+- Draft GitHub markup uses a still fallback and the readable project text works without either image. Must verify GitHub renders the animated source for visitors who have not turned on reduced motion and falls back correctly.
+- GitHub Pages is disabled on the profile repository. A signed-out settings check cannot enable it; the existing private prototype is not a public link. Verify the lab's public route and no-login entry before linking it from the profile. No approval to publish private material is assumed.
+- Before shipping: review the exact profile at phone width, verify both image modes and anonymous lab access, then test physical iPhone Safari. Keep the current profile live until those checks pass. No changes to other projects or existing private preview settings.

@@ -1,19 +1,18 @@
-<img src="./assets/kofi-index.svg" alt="Kofi, product builder focused on AI-assisted development" width="840">
+# Kofi Gladney
 
-## I build for what happens off-screen.
+**I build for life off-screen.**
 
-I’m Kofi. I start with a real workflow, build the smallest version that helps, and test it where people actually use it. I’m interested in better tools for field work, energy, and getting friends together in real life.
+<picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="./assets/living-index-motion.gif">
+  <img src="./assets/living-index-still.png" alt="Living Index: a glass-like specimen from The Gathering, a study of how one invite becomes a group plan." width="720">
+</picture>
 
-### Selected public work
+### 01 / m.o.
 
-[![m.o: start a plan, send the invite, get people out](./assets/mo-case.svg)](https://yourmo.io/)
+Dinner doesn’t need another group chat. It needs a time and people who’ll show up. **[Try m.o. ↗](https://yourmo.io/)**
 
-**[Open m.o →](https://yourmo.io/)** · A social planning app built around one problem: plans tend to die in the chat before anyone commits. Start a plan, send the invite, and see who’s coming.
+### 02 / Living Index
 
-### How I work
+**The Gathering** is a Biodesign experiment. One form divides in real time, like one invite becoming a group plan. **[Explore the source ↗](./portfolio/)**
 
-- **Observe first.** Find where people are doing the work the software missed.
-- **Build small.** Give the first version one job it can do well.
-- **Verify before expanding.** Check the real workflow, not just the build.
-
-<sub>This is a public portfolio. Private repositories and work-in-progress stay private.</sub>
+I start with work people already do, build the smallest thing that helps, then test it where it’ll be used.

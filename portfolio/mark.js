@@ -37,8 +37,8 @@ vec3 grad(vec3 p){
 }
 void main(){
  vec2 px=(2.*gl_FragCoord.xy-size)/size.y;
- px-=vec2(mix(.49,.22,mobile),mix(.02,.40,mobile)+phase*.11);
- px*=mix(1.12,1.36,mobile);
+ px-=vec2(.015,.01+phase*.035);
+ px*=mix(1.28,1.35,mobile);
  if(dot(px,px)>5.2){gl_FragColor=vec4(0.);return;}
  vec3 ro=vec3(0.,0.,4.45), rd=normalize(vec3(px,-2.95));
  float d=0.,ray=.0;
