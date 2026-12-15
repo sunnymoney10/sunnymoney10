@@ -21,6 +21,7 @@ uniform float time;
 uniform float mobile;
 uniform float magnify;
 uniform vec4 finger;
+uniform float signal;
 
 float hash(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
 mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -68,21 +69,28 @@ float filament(vec2 q,vec2 origin,vec2 tip,float bend,float reach,float key){
  return (thread*.65+wave*.38)*smoothstep(.0,.15,reach);
 }
 vec4 growthField(vec2 q){
+ float close=smoothstep(1.05,1.46,magnify);
  float reach=smoothstep(.10,.98,phase);
- float a=filament(q,vec2(-.22,-.05),vec2(-.98,.55),.19,reach,0.);
- float b=filament(q,vec2(.36,.04),vec2(.94,.52),-.21,reach,.7);
- float c=filament(q,vec2(.36,.04),vec2(.76,-.65),.18,reach,.9);
- float d=filament(q,vec2(-.32,-.09),vec2(-1.35,-.20),.16,reach*.83,1.4);
- float e=filament(q,vec2(-.68,.18),vec2(-1.31,.64),-.10,max(0.,reach*1.55-.60),1.);
- float f=filament(q,vec2(.67,.27),vec2(1.33,.63),.12,max(0.,reach*1.4-.49),1.4);
- float g=filament(q,vec2(.49,-.40),vec2(1.33,-.80),-.16,max(0.,reach*1.61-.68),.7);
- float discharge=exp(-pow((phase-.55)*7.,2.));
- vec2 seam=q-vec2(.12,.13);
- float core=exp(-dot(seam*vec2(1.2,.78),seam*vec2(1.2,.78))*42.)*discharge*.17;
- float ring=exp(-pow((length(seam*vec2(1.04,1.17))-(.16+.49*reach))*27.,2.))*.09*discharge;
- float strength=clamp((a+b+c)*.47+(d+e+f+g)*.29+core+ring,0.,.76);
- vec3 color=mix(vec3(.55,.84,.62),vec3(.92,.96,.68),smoothstep(.05,.41,core+ring+.13*(a+b)));
- return vec4(color,strength);
+ float activeStep=smoothstep(.015,.10,signal)*(1.-smoothstep(.79,1.,signal));
+ float fast=min(1.,signal*1.52);
+ float mid=clamp((signal-.09)*1.24,0.,1.);
+ float slow=clamp((signal-.22)*1.08,0.,1.);
+ vec2 hub=vec2(.08,.19);
+ float a=filament(q,hub,vec2(-1.22,.68),.29,max(reach*.88,slow),.3);
+ float b=filament(q,hub,vec2(1.17,.66),-.26,max(reach*.91,fast),1.3);
+ float c=filament(q,hub,vec2(.89,-.86),.24,max(reach*.88,mid),2.1);
+ float d=filament(q,vec2(-.77,.43),vec2(-1.35,-.20),.24,reach*.84,.8);
+ float e=filament(q,vec2(.74,.43),vec2(1.47,.69),.15,reach*.80,1.7);
+ // A finer cross-connection becomes legible when the observer moves closer.
+ float bridge=close*filament(q,vec2(-.98,.55),vec2(.94,.52),.59,max(.1,close),3.);
+ float joined=close*filament(q,vec2(.94,.52),vec2(.76,-.65),.53,max(.1,close),4.);
+ float discharge=exp(-pow((phase-.54)*8.,2.));
+ vec2 seam=q-hub;
+ float core=exp(-dot(seam*vec2(1.3,1.6),seam*vec2(1.3,1.6))*44.)*(discharge*.19+activeStep*.12);
+ vec3 photons=(a*vec3(.38,.28,.066)+b*vec3(.11,.37,.43)+c*vec3(.21,.38,.15))*(.56+.40*activeStep)+
+  vec3(.14,.29,.20)*(d+e)+vec3(.24,.39,.22)*(bridge+joined)+vec3(.65,.79,.37)*core;
+ float strength=clamp(max(photons.r,max(photons.g,photons.b)),0.,.76);
+ return vec4(photons/max(.0001,strength),strength);
 }
 void main(){
  vec2 px=(2.*gl_FragCoord.xy-size)/size.y;
@@ -138,11 +146,11 @@ if(!vertexShader||!fragmentShader)return;
 const pr=gl.createProgram();gl.attachShader(pr,vertexShader);gl.attachShader(pr,fragmentShader);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
 gl.useProgram(pr);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 const a=gl.getAttribLocation(pr,'corner');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-const u=Object.fromEntries(['size','tilt','phase','time','mobile','magnify','finger'].map(k=>[k,gl.getUniformLocation(pr,k)]));
+const u=Object.fromEntries(['size','tilt','phase','time','mobile','magnify','finger','signal'].map(k=>[k,gl.getUniformLocation(pr,k)]));
 const control=document.querySelector('.specimen-control');
 let manualPhase=null;
 const rm=matchMedia('(prefers-reduced-motion: reduce)'), narrow=matchMedia('(max-width: 750px)');let visible=true, frameId=0,last=0,start=performance.now(),until=start+4800, phase=0,scrollPhase=0,yaw=0,pitch=0,currentX=0,currentY=0,pointer=null,available=true;
-let zoom=1,currentZoom=1, pinch=null, probe=[.5,.5], rippleAt=0, pressAt=0;
+let zoom=1,currentZoom=1, pinch=null, probe=[.5,.5], rippleAt=0, pressAt=0, signalAt=0;
 const active=new Map();
 const clampZoom=n=>Math.max(.82,Math.min(1.52,n));
 const unit=x=>Math.min(1,Math.max(0,x));
@@ -155,6 +163,11 @@ function draw(t){if(!available)return;const time=rm.matches?0:Math.min(9,(t-star
  const age=rm.matches||!rippleAt?1:unit((t-rippleAt)/680);
  const target=clampZoom(zoom+charge*.16);
  currentZoom=rm.matches?target:currentZoom+(target-currentZoom)*.20;
+ const energy=rm.matches||!signalAt?0:unit((t-signalAt)/1390);
+ gl.uniform1f(u.signal,energy);
+ const detail=document.getElementById('culture-detail');
+ if(detail){const line=currentZoom>1.115?'Closer in, faint bridges connect forms that looked separate.':'Different forms, one signal.';if(detail.textContent!==line)detail.textContent=line;}
+ cv.dataset.signal=energy.toFixed(3);
  gl.uniform1f(u.magnify,currentZoom);gl.uniform4f(u.finger,probe[0],probe[1],age,charge);
  cv.dataset.zoom=currentZoom.toFixed(3);cv.dataset.ripple=age.toFixed(3);cv.dataset.pressure=charge.toFixed(3);
  gl.uniform2f(u.size,cv.width,cv.height);gl.uniform2f(u.tilt,currentX,currentY);
@@ -170,6 +183,7 @@ function scroll(){
 }
 function divide(){
  const divided=manualPhase!==1;manualPhase=divided?1:0;
+ if(divided&&!rm.matches){signalAt=performance.now();wake(1410);}
  if(control)control.textContent=divided?'Reform specimen':'Divide specimen';
  scroll();
 }
@@ -234,7 +248,7 @@ function release(e){
  const prior=pointer;pointer=null;const charged=pressAt&&performance.now()-pressAt>=520;pressAt=0;
  if(!prior||prior.id!==e.pointerId||e.type!=='pointerup')return;
  if(!prior.drag&&charged){divide();return;}
- if(!prior.drag&&!rm.matches){target(e);rippleAt=performance.now();wake(740);}
+ if(!prior.drag&&!rm.matches){target(e);rippleAt=performance.now();signalAt=rippleAt;wake(1410);}
 }
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])plate.addEventListener(ev,release);
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();available=false;if(control)control.hidden=true;if(hint)hint.hidden=true;plate.removeAttribute('tabindex');plate.classList.remove('webgl');if(frameId){cancelAnimationFrame(frameId);frameId=0;}});

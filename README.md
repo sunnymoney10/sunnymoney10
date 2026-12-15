@@ -15,4 +15,4 @@ Dinner doesn’t need another group chat. It needs a time and people who’ll sh
 
 **The Gathering** is a Biodesign experiment. One form divides in real time, like one invite becoming a group plan. **[Explore the source ↗](./portfolio/README.md)**
 
-I start with work people already do, build the smallest thing that helps, then test it where it’ll be used.
+My ideas start in the same place: noticing where real life gets stuck. The work can look unrelated. The reason for building it isn’t.
