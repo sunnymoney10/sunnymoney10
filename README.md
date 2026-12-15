@@ -1,19 +1,13 @@
-<img src="./assets/kofi-index.svg" alt="Kofi, product builder focused on AI-assisted development" width="840">
+# Kofi Gladney
 
-## I build for what happens off-screen.
+**I build around the parts people still do by hand.**
 
-I’m Kofi. I start with a real workflow, build the smallest version that helps, and test it where people actually use it. I’m interested in better tools for field work, energy, and getting friends together in real life.
+I’m a product builder. I start with situations I know firsthand, from working in the field to being the friend who has to get everybody out of the group chat.
 
-### Selected public work
+## m.o. / Make it out the group chat.
 
-[![m.o: start a plan, send the invite, get people out](./assets/mo-case.svg)](https://yourmo.io/)
+A group plan shouldn’t depend on one friend chasing every answer. m.o. gives the plan one place to live and lets each person say whether they’re in.
 
-**[Open m.o →](https://yourmo.io/)** · A social planning app built around one problem: plans tend to die in the chat before anyone commits. Start a plan, send the invite, and see who’s coming.
+**[Try the live app ↗](https://yourmo.io/)** · [See the first-visit design decision](./portfolio/mo-welcome.md)
 
-### How I work
-
-- **Observe first.** Find where people are doing the work the software missed.
-- **Build small.** Give the first version one job it can do well.
-- **Verify before expanding.** Check the real workflow, not just the build.
-
-<sub>This is a public portfolio. Private repositories and work-in-progress stay private.</sub>
+The next question I’m exploring: can two personal helpers work out what fits both friends without seeing anything they didn’t choose to share? **Our m.o.** is an interactive concept, not a feature available in the live app.
