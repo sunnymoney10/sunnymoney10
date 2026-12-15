@@ -35,9 +35,13 @@ figure{margin:0;min-width:0}.plate{position:relative;isolation:isolate;overflow:
 .skip{position:absolute;top:-100px;left:10px;padding:10px;background:var(--bright)}.skip:focus{top:5px;z-index:3}
 @media(max-width:700px){.wrap{width:calc(100% - 32px)}.mast nav{gap:11px}.hero,.work-grid{grid-template-columns:1fr}.hero{padding-block:25px 31px}.hero h1{font-size:clamp(2.85rem,11.5vw,4.35rem)}.plate{aspect-ratio:1.52}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.unified-nav{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:9px;flex-wrap:nowrap}
+.unified-nav .signature-link{white-space:nowrap;font-size:1rem;font-weight:730;text-decoration:none}
+.unified-nav .site-links{display:flex;flex-wrap:nowrap;gap:14px}.unified-nav .site-links a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;font-size:.91rem;text-decoration:underline;text-underline-offset:.24em}
+@media(max-width:370px){.unified-nav .site-links{gap:11px}.unified-nav .site-links a{font-size:.85rem}}
 </style></head>
 <body><a class="skip" href="#work">Skip to selected work</a>
-<header class="mast wrap"><a href="./">Kofi Gladney</a><nav aria-label="Primary"><a href="#work">Work</a><a href="./lab/">Lab</a><a href="https://github.com/sunnymoney10">GitHub</a></nav></header>
+<header class="mast wrap unified-nav"><a class="signature-link" href="./">Kofi Gladney</a><nav class="site-links" aria-label="Primary"><a href="#work">Work</a><a href="./lab/" aria-label="Case study">Case</a><a href="./lab/microscope/" aria-label="Microscope">Lab</a></nav></header>
 <main><section class="hero wrap" aria-labelledby="tagline"><div>
 <p class="kicker">Living Index / Selected work</p><h1 id="tagline">I build for life <i>off-screen.</i></h1>
 <p class="dek">I notice where real life gets stuck. A door knock, an energy decision, a dinner that never leaves the group chat. Then I build something that helps it move.</p>
@@ -62,5 +66,5 @@ figure{margin:0;min-width:0}.plate{position:relative;isolation:isolate;overflow:
 <div class="demo-output" role="status" aria-live="polite"></div><small>Example only. Nothing gets sent or saved.</small>
 </fieldset><noscript><p>Sample invite: “Late skate, Saturday at 7. I’d go if you go.”</p></noscript>
 </aside>
-</div></section></main><footer class="footer wrap"><span>Kofi Gladney / Living Index</span><a class="action" href="./lab/">Read the case study</a></footer>
+</div></section></main><footer class="footer wrap"><a class="action" href="https://github.com/sunnymoney10">GitHub profile ↗</a><a class="action" href="./lab/">Read the case study</a></footer>
 <script src="./mark.js" defer></script></body></html>
