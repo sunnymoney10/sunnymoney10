@@ -10,6 +10,8 @@ I’m Kofi. I start with a real workflow, build the smallest version that helps,
 
 **[Open m.o →](https://yourmo.io/)** · A social planning app built around one problem: plans tend to die in the chat before anyone commits. Start a plan, send the invite, and see who’s coming.
 
+**[Try a sample plan →](https://yourmo.io/?plan=demo-trip)** · Vote on the weekend in the live app. No account needed; sample changes aren’t saved.
+
 ### How I work
 
 - **Observe first.** Find where people are doing the work the software missed.
