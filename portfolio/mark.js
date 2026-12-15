@@ -137,6 +137,26 @@ void main(){
  col+=dualRim*vec3(.22,.51,.44)+pow(max(0.,1.-f),12.)*vec3(.24,.13,.07);
  float tension=exp(-pow((phase-.53)*8.,2.))*exp(-pow((p.x-.07)*8.,2.));
  col+=tension*vec3(.12,.22,.10);
+ // The membrane and the channels inside it share light, but only magnification
+ // reveals the inner transport layer. No additional canvas or background loop.
+ float expose=smoothstep(1.09,1.47,magnify);
+ if(expose>.005){
+  vec3 interior=p+bend*(.36+.31*f);
+  interior.xy=turn(-.48+interior.z*.74)*interior.xy;
+  float flow=clamp((signal-.04)/.89,0.,1.);
+  float centerline=.11*sin(interior.x*7.+interior.z*2.9)+.042*sin(interior.x*19.);
+  float thickness=.035+.023*(.5+.5*sin(interior.x*4.+interior.z));
+  float channel=exp(-pow((interior.y-centerline)/thickness,2.))*exp(-interior.x*interior.x*1.06);
+  float threadA=exp(-pow((interior.y-centerline-.18*sin(interior.x*5.+1.9))/.019,2.));
+  float threadB=exp(-pow((interior.y-centerline+.16*sin(interior.x*6.+.4))/.018,2.));
+  float field=exp(-(interior.x*interior.x*.64+interior.y*interior.y*1.8));
+  float dots=pow(max(0.,sin(interior.x*20.+interior.z*5.)),9.);
+  float passing=exp(-pow((interior.x+1.30-2.60*flow)*5.,2.))*smoothstep(.03,.16,signal)*(1.-smoothstep(.84,1.,signal));
+  vec3 dye=mix(vec3(.32,.71,.58),vec3(.84,.94,.57),satellite);
+  float windowMask=expose*field*smoothstep(.28,.80,f);
+  col*=1.-windowMask*.33;
+  col+=dye*windowMask*(channel*(.26+.47*passing+.19*dots)+(.16*threadA+.18*threadB));
+ }
  col+=(hash(gl_FragCoord.xy)-.5)*.033;
  gl_FragColor=vec4(clamp(col,0.,1.),clamp((.87+rim*.11)*smoothstep(0.,.24,f),0.,1.));
 }`;
@@ -166,7 +186,7 @@ function draw(t){if(!available)return;const time=rm.matches?0:Math.min(9,(t-star
  const energy=rm.matches||!signalAt?0:unit((t-signalAt)/1390);
  gl.uniform1f(u.signal,energy);
  const detail=document.getElementById('culture-detail');
- if(detail){const line=currentZoom>1.115?'Closer in, faint bridges connect forms that looked separate.':'Different forms, one signal.';if(detail.textContent!==line)detail.textContent=line;}
+ if(detail){const line=currentZoom>1.115?'Inside the membrane, the same signal runs through different channels.':'Different forms, one signal.';if(detail.textContent!==line)detail.textContent=line;}
  cv.dataset.signal=energy.toFixed(3);
  gl.uniform1f(u.magnify,currentZoom);gl.uniform4f(u.finger,probe[0],probe[1],age,charge);
  cv.dataset.zoom=currentZoom.toFixed(3);cv.dataset.ripple=age.toFixed(3);cv.dataset.pressure=charge.toFixed(3);

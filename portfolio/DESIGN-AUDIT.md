@@ -48,3 +48,6 @@ Chromium: a real click rippled, keyboard turned/zoomed/divided, and a 390px synt
 
 ## One intention, several media
 The light now starts at one hub, then propagates through differently paced warm, cool, and green paths. A poke or division sends the pulse; magnification reveals faint cross-links between otherwise separate forms. The underlying visual premise is that different work can come from the same instinct: noticing where real life gets stuck. Updated GitHub motion from the same shader; GitHub itself remains a passive preview. The revised scene preserved the CSP, no tracking and no storage. Chromium confirmed the pulse, the zoom reveal, and all seven simulated gesture checks. No changes to live profile or applications.
+
+## Material has a second layer
+The more polished reference here is a living cross-section, not cartoon imagery: magnification reveals subtle inner channels rendered inside the membrane. The same pulse travels through an interior layer as well as through the connecting field. No new pages, chrome, data or permissions. Chromium verified a 1.46× view, a touch pulse, and visible inner detail in the original art. The GIF remains the calmer opening view; the reveal belongs to the interactive experience. Physical iPhone and public hosting checks remain open.
