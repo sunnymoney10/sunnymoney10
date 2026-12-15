@@ -1,4 +1,13 @@
 (()=>{'use strict';
+const demo=document.querySelector('.demo');
+if(demo){
+ const buttons=[...demo.querySelectorAll('button[data-demo-night]')], output=demo.querySelector('.demo-output');
+ demo.hidden=false;
+ for(const btn of buttons)btn.addEventListener('click',()=>{
+  for(const other of buttons) other.setAttribute('aria-pressed',String(other===btn));
+  output.textContent='Sample invite: Late skate, '+btn.dataset.demoNight+'. You in?';
+ });
+}
 const plate=document.querySelector('.plate'),cv=plate.querySelector('canvas'),hero=document.querySelector('.hero');
 const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
 if(!gl)return;
@@ -18,7 +27,8 @@ float mem(vec3 p,vec3 center,float radius,float seed){
  vec3 q=p-center;
  q.x*=.92;q.y*=1.06;q.z*=1.10;
  float folds=sin(q.x*4.2+q.y*5.5+seed)*sin(q.y*4.6-q.z*4.+seed)*sin(q.z*5.6+q.x*3.);
- return length(q)-radius+.053*folds+.024*sin(q.y*9.+q.x*5.+time*.68+seed);
+ float ridges=sin(q.y*19.+q.x*3.5+2.1*sin(q.z*4.4+q.x*3.5));
+ return length(q)-radius+.048*folds+.031*ridges+.012*sin(q.z*24.+q.x*6.+seed);
 }
 float form(vec3 p){
  p.xz=turn(tilt.x*.64+.32+time*.12)*p.xz;
@@ -26,7 +36,7 @@ float form(vec3 p){
  p.xy=turn(-.38+phase*.45)*p.xy;
  float s=smoothstep(.13,.83,phase);
  vec3 axis=vec3(.93,-.28,.23);
- vec3 c0=-s*.63*axis,c1=s*.89*axis;
+ vec3 c0=-s*.71*axis,c1=s*.95*axis;
  float f0=mem(p,c0,mix(.88,.63,s),.16);
  float f1=mem(p,c1,mix(.48,.56,s),1.37);
  return blend(f0,f1,mix(.46,.07,s));
@@ -58,15 +68,15 @@ void main(){
  float vein=sin(q.y*10.+sin(q.x*5.2-q.z*2.9)*2.7+q.z*3.8+time*.36);
  float rayStripe=pow(max(0.,.5+.5*vein),7.);
  float tint=.50+.50*sin(q.x*3.3+q.y*2.4+time*.24+phase*1.6+tilt.x*.82);
- vec3 ruby=vec3(.78,.21,.28),violet=vec3(.31,.20,.58),apricot=vec3(1.,.50,.37);
+ vec3 ruby=vec3(.28,.79,.55),violet=vec3(.11,.48,.66),apricot=vec3(.84,.95,.48);
  vec3 hue=mix(violet,ruby,tint);
  hue=mix(hue,apricot,smoothstep(.27,.96,light)*.48);
  float core=exp(-6.0*dot(q.xy*vec2(1.,.76),q.xy*vec2(1.,.76)));
  float lacquer=pow(max(dot(n,normalize(vec3(-.1,.3,.91))),0.),2.);
- vec3 inner=vec3(.135,.073,.125)+hue*(.21+light*.27+core*.16+rayStripe*.12);
+ vec3 inner=vec3(.021,.08,.09)+hue*(.21+light*.27+core*.16+rayStripe*.12);
  inner*=.76+lacquer*.24;
- vec3 col=inner+vec3(1.,.72,.63)*soft*.28+vec3(1.,.92,.82)*key*.83+vec3(.58,.52,1.)*fill*.24;
- col+=rim*mix(vec3(.46,.23,.50),vec3(.87,.38,.30),tint)+pow(rim,3.)*vec3(.24,.18,.40);
+ vec3 col=inner+vec3(.63,.96,.89)*soft*.28+vec3(.94,1.,.83)*key*.83+vec3(.36,.87,.94)*fill*.24;
+ col+=rim*mix(vec3(.23,.57,.72),vec3(.61,.91,.55),tint)+pow(rim,3.)*vec3(.13,.27,.26);
  col+=(hash(gl_FragCoord.xy)-.5)*.047;
  gl_FragColor=vec4(clamp(col,0.,1.),clamp((.87+rim*.11)*smoothstep(0.,.24,f),0.,1.));
 }`;

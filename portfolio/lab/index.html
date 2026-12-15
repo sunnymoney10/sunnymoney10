@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CAPABZx+SiMj48SAaut70aHnUJ0d4o2z5jjxPGAUvlw='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-TC/FGynFjaQvzCsjNxEVCUx9B+1jvdakO7aZkN/pxAw='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Two Ways In — Kofi Gladney</title><meta name="description" content="An adaptive portfolio experiment: explore the project or the thinking behind it.">
 <style>
-:root{--paper:#f1ece4;--ink:#241b21;--muted:#5d4d55;--rule:#cbbdc4;--accent:#802e53;--spec:#281724;--pale:#fdf3f5}
+:root{--paper:#e9efed;--ink:#10201f;--muted:#344b47;--rule:#a1b4ae;--accent:#12594b;--spec:#132826;--pale:#f4f8f6}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 system-ui,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}h1,h2,p{margin:0}.wrap{width:min(calc(100% - 2 * clamp(20px,5vw,74px)),1170px);margin-inline:auto}.cap{font:650 .73rem/1.35 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);min-height:64px}.top a{display:flex;align-items:center;min-height:44px}.quiet{color:var(--muted)}.top a:hover,.text-link:hover{text-decoration:underline;text-underline-offset:.25em}
 .intro{display:grid;grid-template-columns:1.1fr .58fr;gap:24px;align-items:end;padding-block:clamp(37px,8vw,103px) clamp(25px,4vw,48px)}.intro h1{font-size:clamp(3.7rem,10vw,9rem);letter-spacing:-.095em;line-height:.91;font-weight:710;margin-top:.12em}.intro h1 em{font:italic 400 1.03em Georgia,serif;letter-spacing:-.11em;color:var(--accent)}.intro p{max-width:33ch;color:var(--muted);padding-bottom:6px}.intro>.title>.cap{color:var(--accent)}
 .switch{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);gap:0}.switch a{min-height:65px;display:flex;align-items:center;justify-content:space-between;padding:10px clamp(12px,2.8vw,28px);gap:7px;font-weight:650;font-size:clamp(.9rem,2vw,1.25rem)}.switch a+a{border-left:1px solid var(--rule)}.switch a[aria-current="true"]{background:var(--ink);color:var(--pale)}.switch a:not([aria-current="true"]):hover{background:#e9dce1}.switch span{font:.76rem/1 ui-monospace,monospace;letter-spacing:.04em}
@@ -29,7 +29,7 @@ function art(k){
  if(group.dataset.ready)return;
  group.dataset.ready='1';const centers=k==='built'?[[230,136,62],[137,106,35],[321,157,33]]:[[230,133,28],[112,69,41],[345,78,38],[245,210,42]];
  centers.forEach(([x,y,r],i)=>{
-  const pal=(k==='built'?['#ec8bb9','#ad5f98','#e5aca8']:['#e590b1','#bc88d6','#efa388','#ce669d'])[i];
+  const pal=(k==='built'?['#a3e4c8','#568f8b','#c3db9d']:['#9ed9c0','#86bfc3','#c8ddb1','#72a888'])[i];
   for(let j=0;j<67;j++){const a=j*2.399963,rr=r*Math.sqrt((j+.45)/67),c=document.createElementNS(ns,'circle');
    c.setAttribute('cx',(x+rr*Math.cos(a)).toFixed(1));c.setAttribute('cy',(y+rr*Math.sin(a)*.8).toFixed(1));c.setAttribute('r',j%9===0?2.65:1.1+(j%5)*.23);c.setAttribute('fill',j%11===0?'#ffeff0':pal);c.setAttribute('opacity',String(.38+(j%7)*.078));group.appendChild(c);
   }

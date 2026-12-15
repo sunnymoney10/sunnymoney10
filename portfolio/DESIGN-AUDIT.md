@@ -29,3 +29,7 @@ An original WebGL specimen, the 3D microscope controls, the project/design route
 - With the site policy applied, Cloud Chromium exercised work navigation, project and design rationale, division and reform, the microscope keyboard timeline from 0 to 100, illumination, reduced motion, and route changes. The opening's text and links remain available with JavaScript disabled.
 - Static review found no third-party scripts, analytics, data forms, or client API calls. Only intentional external navigation to GitHub and m.o. remains. The pages restrict scripts and assets and block browser connections, embedded objects, and form submissions. Inline lab scripts are hash-locked. Outbound navigation uses no-referrer.
 - Check HTTPS and deployment response headers, anonymous microscope access, and physical iPhone Safari before release. No changes to production or the private Site's access.
+
+## Biofuturistic design pass
+- Gave the specimen a ribbed, blue-green membrane and dark microscope field. Sharpened the wordmark and labels without adding animated UI chrome. New GitHub still and motion image are generated from the same shader.
+- Added a clearly labeled sample late-skate invite. Both choices update local text only; no data is entered, stored, or sent. The strong site policy remains in place and the edited lab script hash was regenerated. Verified both outcomes, WebGL division, the design-rationale route, and the keyboard microscope timeline in Chromium. Still draft-only.
