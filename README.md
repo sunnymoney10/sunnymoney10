@@ -1,13 +1,15 @@
 # Kofi Gladney
 
-**I build around the parts people still do by hand.**
-
-I’m a product builder. I start with situations I know firsthand, from working in the field to being the friend who has to get everybody out of the group chat.
+I build around the parts people still do by hand.
 
 ## m.o. / Make it out the group chat.
 
-A group plan shouldn’t depend on one friend chasing every answer. m.o. gives the plan one place to live and lets each person say whether they’re in.
+**[Try the live trip demo ↗](https://yourmo.io/?plan=demo-trip)**
 
-**[Try the live app ↗](https://yourmo.io/)** · [See the first-visit design decision](./portfolio/mo-welcome.md)
+Open trip votes and vote for a weekend. You’re using the real m.o. app, with a fictional plan. You don’t need a profile, and sample changes aren’t saved.
 
-The next question I’m exploring: can two personal helpers work out what fits both friends without seeing anything they didn’t choose to share? **Our m.o.** is an interactive concept, not a feature available in the live app.
+- [The invite](https://yourmo.io/): expand **Try an example** and say **I’m in**.
+- [The potluck](https://yourmo.io/?plan=demo-dinner): open **Bring list** and claim a dish.
+- [The replay](https://yourmo.io/?plan=demo-diner): see a sample outing after it happened.
+
+[Why the first visit works this way](./portfolio/mo-welcome.md)
